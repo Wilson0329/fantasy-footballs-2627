@@ -13,8 +13,8 @@
       "entry_id": 5171746,
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
-      "total_points": 718,
-      "gw_points": 33
+      "total_points": 737,
+      "gw_points": 52
     },
     {
       "rank": 2,
@@ -22,8 +22,8 @@
       "entry_id": 8444994,
       "name": "Silverware Foxes *",
       "manager": "Charles Smith",
-      "total_points": 691,
-      "gw_points": 41
+      "total_points": 692,
+      "gw_points": 42
     },
     {
       "rank": 3,
@@ -31,8 +31,8 @@
       "entry_id": 1552043,
       "name": "Respect The CV ****",
       "manager": "Joe Wilson",
-      "total_points": 681,
-      "gw_points": 48
+      "total_points": 684,
+      "gw_points": 51
     },
     {
       "rank": 4,
@@ -45,30 +45,30 @@
     },
     {
       "rank": 5,
-      "rank_last": 6,
-      "entry_id": 7067293,
-      "name": "currywirtz",
-      "manager": "Ed Pragnell",
-      "total_points": 648,
-      "gw_points": 49
-    },
-    {
-      "rank": 6,
       "rank_last": 4,
       "entry_id": 3523822,
       "name": "Pain in Dias",
       "manager": "Alexander Bodek",
-      "total_points": 646,
-      "gw_points": 36
+      "total_points": 648,
+      "gw_points": 38
     },
     {
-      "rank": 7,
+      "rank": 6,
       "rank_last": 7,
       "entry_id": 1442119,
       "name": "GVG XI *",
       "manager": "George Georgiou",
-      "total_points": 640,
-      "gw_points": 47
+      "total_points": 646,
+      "gw_points": 53
+    },
+    {
+      "rank": 7,
+      "rank_last": 6,
+      "entry_id": 7067293,
+      "name": "currywirtz",
+      "manager": "Ed Pragnell",
+      "total_points": 642,
+      "gw_points": 43
     },
     {
       "rank": 8,
@@ -76,8 +76,8 @@
       "entry_id": 5291090,
       "name": "Change Name",
       "manager": "Jason Knightly",
-      "total_points": 636,
-      "gw_points": 53
+      "total_points": 637,
+      "gw_points": 54
     },
     {
       "rank": 9,
@@ -85,8 +85,8 @@
       "entry_id": 6815970,
       "name": "Tonali-tarian",
       "manager": "Dominic Byrne",
-      "total_points": 632,
-      "gw_points": 44
+      "total_points": 633,
+      "gw_points": 45
     },
     {
       "rank": 10,
@@ -94,8 +94,8 @@
       "entry_id": 5194548,
       "name": "Habibi Jeebies",
       "manager": "Arun Quayum",
-      "total_points": 610,
-      "gw_points": 17
+      "total_points": 624,
+      "gw_points": 31
     },
     {
       "rank": 11,
@@ -103,8 +103,8 @@
       "entry_id": 153220,
       "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
       "manager": "Anthony Savvides",
-      "total_points": 567,
-      "gw_points": 30
+      "total_points": 593,
+      "gw_points": 56
     },
     {
       "rank": 12,
@@ -112,8 +112,8 @@
       "entry_id": 3285103,
       "name": "Super Park Rateta FC",
       "manager": "David Pontin",
-      "total_points": 543,
-      "gw_points": 15
+      "total_points": 546,
+      "gw_points": 18
     }
   ],
   "trade_differential": [
@@ -344,7 +344,7 @@
       "entry_id": 1552043,
       "name": "Respect The CV ****",
       "manager": "Joe Wilson",
-      "net_gain": -7,
+      "net_gain": -5,
       "trades": [
         {
           "gw": 10,
@@ -357,10 +357,10 @@
           "player_in": {
             "id": 16,
             "name": "Madueke",
-            "pts_while_held": 16,
+            "pts_while_held": 18,
             "still_in_squad": true
           },
-          "differential": -7
+          "differential": -5
         }
       ]
     },
@@ -368,7 +368,7 @@
       "entry_id": 5171746,
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
-      "net_gain": -10,
+      "net_gain": -9,
       "trades": [
         {
           "gw": 10,
@@ -381,10 +381,10 @@
           "player_in": {
             "id": 258,
             "name": "Castagne",
-            "pts_while_held": 7,
+            "pts_while_held": 8,
             "still_in_squad": true
           },
-          "differential": -10
+          "differential": -9
         }
       ]
     }
