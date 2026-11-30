@@ -1738,12 +1738,10 @@
     .trade-table th { background: var(--surface2); font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.68rem; position: sticky; top: 0; }
     .trade-table tr:last-child td { border-bottom: none; }
     .trade-table .trade-pick-h, .trade-table .trade-pick-num { text-align: center; color: var(--muted); font-weight: 800; width: 44px; min-width: 44px; max-width: 44px; box-sizing: border-box; padding-left: 0.3rem; padding-right: 0.3rem; }
-    /* Pick + draft-order columns stay pinned while the months scroll (mobile) */
-    .trade-table .trade-pick-h, .trade-table .trade-pick-num { position: sticky; left: 0; z-index: 2; }
-    .trade-table .trade-draft-h, .trade-table .trade-draft-cell { position: sticky; left: 44px; z-index: 2; border-right: 1px solid var(--border); }
-    .trade-pick-num, .trade-draft-cell { background: var(--surface); }
-    .trade-table th.trade-pick-h, .trade-table th.trade-draft-h { z-index: 3; }
-    .trade-draft-cell { color: var(--muted); font-weight: 500; }
+    /* Only the pick number stays pinned while the months scroll (mobile) */
+    .trade-table .trade-pick-h, .trade-table .trade-pick-num { position: sticky; left: 0; z-index: 2; border-right: 1px solid var(--border); }
+    .trade-pick-num { background: var(--surface); }
+    .trade-table th.trade-pick-h { z-index: 3; }
     .trade-table td.trade-later { color: var(--muted); }
     .trade-table td.trade-later .trade-mgr { font-weight: 400; opacity: 0.75; }
     .trade-table td.trade-swappable { cursor: pointer; }
@@ -6214,10 +6212,12 @@ function buildTradeOrderTab() {
     const curr = trades.size; // enforced order = number of trades made so far
 
     const table = el('table', { className: 'trade-table' });
+    // Months only. A pinned "Draft order" name column read as the owner of each
+    // row, so every name on the board is now the manager who makes that pick.
+    const monthCols = schedule.filter(col => col.key !== 'draft');
     const head = el('tr', {}, el('th', { className: 'trade-pick-h' }, 'Pick'));
-    schedule.forEach(col => head.appendChild(
-      el('th', { className: (col.key === 'draft' ? 'trade-draft-h' : '') + (col.key === nowMonthKey ? ' trade-col-now' : '') },
-        col.key === 'draft' ? 'Draft order' : col.label)));
+    monthCols.forEach(col => head.appendChild(
+      el('th', { className: col.key === nowMonthKey ? 'trade-col-now' : '' }, col.label)));
     table.appendChild(head);
 
     // First names keep the grid compact (full name on hover); fall back to the full
@@ -6233,13 +6233,8 @@ function buildTradeOrderTab() {
 
     for (let p = 1; p <= 12; p++) {
       const tr = el('tr', {}, el('td', { className: 'trade-pick-num' }, String(p)));
-      schedule.forEach(col => {
+      monthCols.forEach(col => {
         const seed = col.order[p - 1];
-        if (col.key === 'draft') {
-          tr.appendChild(el('td', { className: 'trade-draft-cell' + (isMine(entryForSeed(seed)) ? ' trade-mine' : ''), title: nameForSeed(seed) },
-            short(nameForSeed(seed))));
-          return;
-        }
 
         const pickIdx = p - 1;
         const trade = trades.get(`${col.key}_${pickIdx}`);
