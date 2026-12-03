@@ -121,7 +121,7 @@
       "entry_id": 7067293,
       "name": "currywirtz",
       "manager": "Ed Pragnell",
-      "net_gain": 26,
+      "net_gain": 25,
       "trades": [
         {
           "gw": 10,
@@ -129,7 +129,7 @@
           "player_out": {
             "id": 238,
             "name": "Grealish",
-            "pts_since": 5
+            "pts_since": 6
           },
           "player_in": {
             "id": 183,
@@ -137,7 +137,7 @@
             "pts_while_held": 24,
             "still_in_squad": true
           },
-          "differential": 19
+          "differential": 18
         },
         {
           "gw": 13,
