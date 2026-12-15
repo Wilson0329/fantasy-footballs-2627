@@ -1,7 +1,7 @@
 {
   "metadata": {
     "league_id": 271949,
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-15",
     "current_gw": 15,
     "season": "2026/27",
     "stats_from_gw": 6
@@ -13,8 +13,8 @@
       "entry_id": 5171746,
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
-      "total_points": 891,
-      "gw_points": 68
+      "total_points": 892,
+      "gw_points": 69
     },
     {
       "rank": 2,
@@ -31,8 +31,8 @@
       "entry_id": 1552043,
       "name": "Respect The CV ****",
       "manager": "Joe Wilson",
-      "total_points": 799,
-      "gw_points": 17
+      "total_points": 800,
+      "gw_points": 18
     },
     {
       "rank": 4,
@@ -40,8 +40,8 @@
       "entry_id": 7067293,
       "name": "Kayode Ugly",
       "manager": "Ed Pragnell",
-      "total_points": 770,
-      "gw_points": 34
+      "total_points": 780,
+      "gw_points": 44
     },
     {
       "rank": 5,
@@ -76,8 +76,8 @@
       "entry_id": 1442119,
       "name": "GVG XI *",
       "manager": "George Georgiou",
-      "total_points": 755,
-      "gw_points": 32
+      "total_points": 758,
+      "gw_points": 35
     },
     {
       "rank": 9,
@@ -94,8 +94,8 @@
       "entry_id": 6815970,
       "name": "Tonali-tarian",
       "manager": "Dominic Byrne",
-      "total_points": 732,
-      "gw_points": 25
+      "total_points": 734,
+      "gw_points": 27
     },
     {
       "rank": 11,
@@ -112,8 +112,8 @@
       "entry_id": 153220,
       "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
       "manager": "Anthony Savvides",
-      "total_points": 693,
-      "gw_points": 37
+      "total_points": 695,
+      "gw_points": 39
     }
   ],
   "trade_differential": [
@@ -1738,8 +1738,8 @@
       "entry_id": 7067293,
       "name": "Kayode Ugly",
       "manager": "Ed Pragnell",
-      "total_bench_points": 89,
-      "avg_bench_per_gw": 8.9,
+      "total_bench_points": 90,
+      "avg_bench_per_gw": 9.0,
       "by_gw": [
         {
           "gw": 6,
@@ -1779,7 +1779,7 @@
         },
         {
           "gw": 15,
-          "bench_pts": 10
+          "bench_pts": 11
         }
       ]
     },
@@ -1833,6 +1833,55 @@
       ]
     },
     {
+      "entry_id": 6415977,
+      "name": "Call the Tzolis",
+      "manager": "Adam Georghiou",
+      "total_bench_points": 69,
+      "avg_bench_per_gw": 6.9,
+      "by_gw": [
+        {
+          "gw": 6,
+          "bench_pts": 2
+        },
+        {
+          "gw": 7,
+          "bench_pts": 8
+        },
+        {
+          "gw": 8,
+          "bench_pts": 8
+        },
+        {
+          "gw": 9,
+          "bench_pts": 12
+        },
+        {
+          "gw": 10,
+          "bench_pts": 6
+        },
+        {
+          "gw": 11,
+          "bench_pts": 3
+        },
+        {
+          "gw": 12,
+          "bench_pts": 2
+        },
+        {
+          "gw": 13,
+          "bench_pts": 10
+        },
+        {
+          "gw": 14,
+          "bench_pts": 11
+        },
+        {
+          "gw": 15,
+          "bench_pts": 7
+        }
+      ]
+    },
+    {
       "entry_id": 5171746,
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
@@ -1874,55 +1923,6 @@
         {
           "gw": 14,
           "bench_pts": 6
-        },
-        {
-          "gw": 15,
-          "bench_pts": 3
-        }
-      ]
-    },
-    {
-      "entry_id": 6415977,
-      "name": "Call the Tzolis",
-      "manager": "Adam Georghiou",
-      "total_bench_points": 65,
-      "avg_bench_per_gw": 6.5,
-      "by_gw": [
-        {
-          "gw": 6,
-          "bench_pts": 2
-        },
-        {
-          "gw": 7,
-          "bench_pts": 8
-        },
-        {
-          "gw": 8,
-          "bench_pts": 8
-        },
-        {
-          "gw": 9,
-          "bench_pts": 12
-        },
-        {
-          "gw": 10,
-          "bench_pts": 6
-        },
-        {
-          "gw": 11,
-          "bench_pts": 3
-        },
-        {
-          "gw": 12,
-          "bench_pts": 2
-        },
-        {
-          "gw": 13,
-          "bench_pts": 10
-        },
-        {
-          "gw": 14,
-          "bench_pts": 11
         },
         {
           "gw": 15,
@@ -2130,8 +2130,8 @@
       "entry_id": 6815970,
       "name": "Tonali-tarian",
       "manager": "Dominic Byrne",
-      "total_bench_points": 25,
-      "avg_bench_per_gw": 2.5,
+      "total_bench_points": 24,
+      "avg_bench_per_gw": 2.4,
       "by_gw": [
         {
           "gw": 6,
@@ -2171,7 +2171,7 @@
         },
         {
           "gw": 15,
-          "bench_pts": 9
+          "bench_pts": 8
         }
       ]
     },
