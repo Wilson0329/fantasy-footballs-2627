@@ -434,6 +434,11 @@ def build_knockout(group_a_standings, group_b_standings, bootstrap):
     for idx, (team_a, team_b) in enumerate(semi_matchups):
         legs = []
         agg_a, agg_b = 0, 0
+        # Level on aggregate: captain points across both legs, then vice-captain
+        # (the cup's single-match tiebreak applied to the tie). Assumption — the
+        # rules don't spell out a semi-final tiebreak.
+        tb_a = {"score": 0, "captain_pts": 0, "vice_pts": 0}
+        tb_b = {"score": 0, "captain_pts": 0, "vice_pts": 0}
 
         for gw in SEMI_GWS:
             if not gw_is_finished(bootstrap, gw):
@@ -449,6 +454,9 @@ def build_knockout(group_a_standings, group_b_standings, bootstrap):
             data_b = cup_score_from_picks(picks_b, live, first_fix, player_team)
             agg_a += data_a["score"]
             agg_b += data_b["score"]
+            for k in tb_a:
+                tb_a[k] += data_a[k]
+                tb_b[k] += data_b[k]
             legs.append({
                 "gw": gw,
                 "score_a": data_a["score"],
@@ -459,9 +467,10 @@ def build_knockout(group_a_standings, group_b_standings, bootstrap):
         all_played = all(l["status"] == "complete" for l in legs)
         winner = None
         if all_played:
-            if agg_a > agg_b:
+            res = match_result(tb_a, tb_b)
+            if res == "home":
                 winner = {"entry_id": team_a["entry_id"], "name": team_a["name"], "manager": team_a["manager"]}
-            elif agg_b > agg_a:
+            elif res == "away":
                 winner = {"entry_id": team_b["entry_id"], "name": team_b["name"], "manager": team_b["manager"]}
             final_teams.append(winner or {"entry_id": None, "name": "TBD", "manager": ""})
         else:
@@ -492,9 +501,11 @@ def build_knockout(group_a_standings, group_b_standings, bootstrap):
         data_b = cup_score_from_picks(picks_b, live, first_fix, player_team)
         final_score_a = data_a["score"]
         final_score_b = data_b["score"]
-        if data_a["score"] > data_b["score"]:
+        # Level scores: captain points decide, then vice-captain (cup rules).
+        res = match_result(data_a, data_b)
+        if res == "home":
             final_winner = final_team_a
-        elif data_b["score"] > data_a["score"]:
+        elif res == "away":
             final_winner = final_team_b
 
     return {
