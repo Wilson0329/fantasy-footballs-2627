@@ -1730,6 +1730,8 @@
     .league-table tbody tr.my-team-row > td:first-child { box-shadow: inset 3px 0 0 var(--green); }
     .league-table tbody tr.my-team-row:hover > td { background: rgba(0,255,135,0.2); }
     /* ── Monthly trade order ── */
+    .pitch-error { padding: 0.8rem 1rem; font-size: 0.8rem; color: var(--muted); line-height: 1.45; text-align: center; }
+    .round-tba { padding: 0.7rem 0.9rem; font-size: 0.8rem; color: var(--muted); font-style: italic; }
     .trade-intro { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 1.25rem; }
     .trade-loading { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem 0; }
     .trade-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
@@ -2803,7 +2805,8 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
     container.innerHTML = '';
     container.appendChild(pitchBg);
   } catch (err) {
-    container.innerHTML = `<div class="pitch-error">Could not load squads: ${err.message}</div>`;
+    container.innerHTML = '';
+    container.appendChild(el('div', { className: 'pitch-error' }, squadsErrorText(err, gw)));
   }
 }
 
@@ -2830,8 +2833,12 @@ function makeSquadsToggle(entryIdA, nameA, entryIdB, nameB, gw) {
 
 function buildFixtures(fixtures, liveGW) {
   const accordion = el('div', { className: 'fixtures-accordion' });
+  // Open the round being played (first announced round not yet complete),
+  // or the last completed one once everything announced is done.
+  let openIdx = fixtures.findIndex(r => r.status !== 'complete' && r.status !== 'tba');
+  if (openIdx < 0) openIdx = fixtures.map(r => r.status).lastIndexOf('complete');
   fixtures.forEach((round, ri) => {
-    const isLast = ri === fixtures.length - 1;
+    const isLast = ri === openIdx;
     const matchesDiv = el('div', { className: 'round-matches' + (isLast ? ' open' : '') });
     const chevron = el('span', { className: 'chevron' + (isLast ? ' open' : '') }, '▾');
     const toggle = el('button', { className: 'round-toggle',
@@ -2841,6 +2848,9 @@ function buildFixtures(fixtures, liveGW) {
       chevron
     );
     accordion.appendChild(toggle);
+    if (round.status === 'tba') {
+      matchesDiv.appendChild(el('div', { className: 'round-tba' }, 'Fixtures to be announced'));
+    }
     round.matches.forEach(m => {
       const h = m.home, a = m.away;
       const upcoming = m.status === 'upcoming';
@@ -3446,7 +3456,7 @@ async function buildFinalPitchView(final, liveGW, container) {
 
   } catch (err) {
     container.innerHTML = '';
-    container.appendChild(el('div', { className: 'pitch-error' }, `Could not load squads: ${err.message}`));
+    container.appendChild(el('div', { className: 'pitch-error' }, squadsErrorText(err, final && final.gw)));
   }
 }
 
@@ -3517,6 +3527,24 @@ async function getGWFixtures(gw, fresh = false) {
   return _gwFixtures;
 }
 
+// A friendly reason when squads can't be shown. FPL keeps every team's picks
+// private until the gameweek deadline, so a 404 before then just means "not yet".
+function squadsErrorText(err, gw) {
+  gw = gw || (err && err.gw);
+  const ev = _bootstrap && gw && (_bootstrap.events || []).find(e => e.id === gw);
+  const deadline = ev && ev.deadline_time ? new Date(ev.deadline_time) : null;
+  const beforeDeadline = deadline && deadline.getTime() > Date.now();
+  if ((err && err.status === 404) || beforeDeadline) {
+    const when = deadline
+      ? deadline.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+      : null;
+    return beforeDeadline || !deadline
+      ? `Squads for GW${gw} are hidden until the deadline${when ? ` (${when})` : ''}. FPL only reveals each team's picks once the gameweek starts.`
+      : `Squads for GW${gw} aren't available from FPL yet. Try again in a few minutes.`;
+  }
+  return `Couldn't load squads right now. Please try again shortly.`;
+}
+
 async function getPicks(entryId, gw) {
   const key = `entry/${entryId}/event/${gw}/picks/`;
   // Picks can't change once the gameweek's deadline has passed, so keep them for the
@@ -3527,7 +3555,7 @@ async function getPicks(entryId, gw) {
   if (_fplCache[key] && (locked || _fplCache[key]._ts > Date.now() - 120000)) return _fplCache[key];
   const url = `${WORKER_URL}/${key}?t=${Math.floor(Date.now()/120000)}`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Picks fetch failed: ${res.status}`);
+  if (!res.ok) { const e = new Error(`Picks fetch failed: ${res.status}`); e.status = res.status; e.gw = gw; throw e; }
   const data = await res.json();
   data._ts = Date.now();
   _fplCache[key] = data;
@@ -8031,7 +8059,8 @@ function openCupSettings() {
     ['No chip effects', 'Bench Boost is ignored; only the starting XI counts regardless of chip played.'],
     ['Triple captain stripped', 'TC multiplier (3×) is reduced to ×1 like all other players.'],
     ['Tiebreaker — single match', "If scores are level, captain's raw points decide. If still tied, vice-captain's raw points."],
-    ['Tiebreaker — group stage', 'Points; then head-to-head record; then total cup points scored.'],
+    ['Points', '2 for a win (1 each in the rare case the scores, captain and vice-captain are all level).'],
+    ['Tiebreaker — group stage', 'Level on points: head-to-head record. If three teams beat each other in a loop, total points scored in the group stage.'],
   ].forEach(([term, def]) => {
     rulesList.appendChild(el('li', {}, el('strong', {}, term + ': '), def));
   });
@@ -8047,7 +8076,8 @@ function openCupSettings() {
   let currentGWs = [...getCupGWs()].sort((a,b)=>a-b);
   const listContainer = el('div', { className: 'gw-list' });
 
-  const ROUND_LABELS = ['Round 1','Round 2','Round 3','Round 4','Round 5','Semi-Final Leg 1','Semi-Final Leg 2','Final'];
+  const ROUND_LABELS = ['Group Round 1','Group Round 2','Group Round 3','Group Round 4','Group Round 5',
+    'Second Round 1','Second Round 2','Second Round 3','Semi-Final Leg 1','Semi-Final Leg 2','Final'];
 
   function renderList() {
     listContainer.innerHTML = '';
@@ -8106,7 +8136,7 @@ const CUP_FORMAT_STAGES = [
     gws: [16, 18, 20, 22, 24],
     lines: [
       'Seeded by the league table after Gameweek 15: 1st–6th form the top group, 7th–12th the bottom group.',
-      'Round-robin — everyone plays everyone else in their group.',
+      'Round-robin — everyone plays everyone else in their group. Fixtures are announced one round at a time.',
       'The top 4 of each group advance — 8 teams through.',
     ],
   },
@@ -8134,9 +8164,9 @@ const CUP_FORMAT_STAGES = [
   },
 ];
 
-function buildCupFormat() {
+function buildCupFormat(stages = CUP_FORMAT_STAGES) {
   const wrap = el('div', { className: 'cup-format' });
-  CUP_FORMAT_STAGES.forEach(st => {
+  stages.forEach(st => {
     const card = el('div', { className: 'cup-stage' + (st.isFinal ? ' cup-stage-final' : '') });
     card.appendChild(el('div', { className: 'cup-stage-head' },
       el('span', { className: 'cup-stage-badge' }, st.isFinal ? icon('trophy') : null, st.badge),
@@ -8173,14 +8203,21 @@ function renderCup(data, liveGW) {
     return;
   }
 
-  heroAnchor.style.display = '';
-  heroAnchor.appendChild(buildFinalHero(data.knockout.final, liveGW));
+  // Later stages only appear once their teams are known (the stage before has
+  // finished); until then they're listed under "Still to come".
+  const known = (t) => !!(t && t.entry_id);
+  const final = data.knockout.final;
+  const finalSet = known(final.team_a) && known(final.team_b);
+  const semisSet = (data.knockout.semi_finals || []).some(sf => known(sf.team_a) || known(sf.team_b));
+  const groups2Set = !!(data.groups2 && data.groups2.C && data.groups2.D);
+
+  heroAnchor.style.display = finalSet ? '' : 'none';
+  if (finalSet) heroAnchor.appendChild(buildFinalHero(final, liveGW));
   const _arch = buildArchiveBanner(data && data.metadata && data.metadata.season, 'The cup will be updated once the new format has been announced.');
   if (_arch) app.appendChild(_arch);
 
   // Final pitch view
-  const final = data.knockout.final;
-  if (final.team_a && final.team_b && final.team_a.entry_id && final.team_b.entry_id) {
+  if (finalSet) {
     const pitchSection = el('div', { className: 'final-pitch-section' });
     pitchSection.appendChild(el('div', { className: 'section-title' }, icon('layout-grid'), ' The Final — Squads'));
     const pitchContainer = el('div', { className: 'pitch-loading' }, 'Loading squads…');
@@ -8189,13 +8226,15 @@ function renderCup(data, liveGW) {
     buildFinalPitchView(final, liveGW, pitchContainer);
   }
 
-  app.appendChild(el('div', { className: 'section-title' }, icon('shield'), ' Semi-Finals'));
-  const semis = el('div', { className: 'semis-grid' });
-  data.knockout.semi_finals.forEach(sf => semis.appendChild(buildSFCard(sf, liveGW)));
-  app.appendChild(semis);
+  if (semisSet) {
+    app.appendChild(el('div', { className: 'section-title' }, icon('shield'), ' Semi-Finals'));
+    const semis = el('div', { className: 'semis-grid' });
+    data.knockout.semi_finals.forEach(sf => semis.appendChild(buildSFCard(sf, liveGW)));
+    app.appendChild(semis);
+  }
 
   // Second round — two groups of four (the eight round-1 qualifiers re-seeded)
-  if (data.groups2 && data.groups2.C && data.groups2.D) {
+  if (groups2Set) {
     app.appendChild(el('div', { className: 'section-title', style: 'margin-top:1rem' }, icon('layout-grid'), ' Second Round'));
     app.appendChild(el('p', { className: 'cup-round-note' }, 'The eight group-stage qualifiers, re-seeded into two groups of four. Top 2 of each reach the semi-finals.'));
     app.appendChild(el('div', { className: 'groups-grid' },
@@ -8205,11 +8244,22 @@ function renderCup(data, liveGW) {
   }
 
   app.appendChild(el('div', { className: 'section-title', style: 'margin-top:1rem' }, icon('layout-grid'), ' Group Stage'));
-  app.appendChild(el('p', { className: 'cup-round-note' }, 'Seeded by the league table after Gameweek 15. Top 4 of each group advance to the second round.'));
+  app.appendChild(el('p', { className: 'cup-round-note' }, 'Seeded by the league table after Gameweek 15. Top 4 of each group advance to the second round. Fixtures are announced one round at a time.'));
   app.appendChild(el('div', { className: 'groups-grid' },
     buildGroupCard('A', data.groups.A, liveGW),
     buildGroupCard('B', data.groups.B, liveGW)
   ));
+
+  // Stages whose line-up isn't decided yet: show the format, not guessed names.
+  const pending = CUP_FORMAT_STAGES.filter(st =>
+    (st.badge === 'Stage 2' && !groups2Set) ||
+    (st.badge === 'Semi-Finals' && !semisSet) ||
+    (st.badge === 'Final' && !finalSet));
+  if (pending.length) {
+    app.appendChild(el('div', { className: 'section-title', style: 'margin-top:1rem' }, icon('calendar'), ' Still to come'));
+    app.appendChild(el('p', { className: 'cup-round-note' }, 'Line-ups are decided once the stage before finishes.'));
+    app.appendChild(buildCupFormat(pending));
+  }
   const settingsLink = el('div', { className: 'cup-settings-link' });
   const sl = el('a', { href: '#' }, 'Cup Settings & Rules');
   sl.addEventListener('click', e => { e.preventDefault(); openCupSettings(); });

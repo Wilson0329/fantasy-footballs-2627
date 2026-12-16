@@ -62,8 +62,26 @@
                 "vice_pts": null
               },
               "away": {
+                "entry_id": 3523822,
+                "name": "Pain in Dias",
+                "score": null,
+                "captain_pts": null,
+                "vice_pts": null
+              },
+              "result": null,
+              "status": "upcoming"
+            },
+            {
+              "home": {
                 "entry_id": 8444994,
                 "name": "Silverware Foxes *",
+                "score": null,
+                "captain_pts": null,
+                "vice_pts": null
+              },
+              "away": {
+                "entry_id": 5291090,
+                "name": "Change Name",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -82,24 +100,6 @@
               "away": {
                 "entry_id": 7067293,
                 "name": "Kayode Ugly",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 5291090,
-                "name": "Change Name",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3523822,
-                "name": "Pain in Dias",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -112,246 +112,26 @@
         {
           "gw": 18,
           "label": "Round 2",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 5171746,
-                "name": "Soucek Sadness",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 1552043,
-                "name": "Respect The CV ****",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 8444994,
-                "name": "Silverware Foxes *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 5291090,
-                "name": "Change Name",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 7067293,
-                "name": "Kayode Ugly",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3523822,
-                "name": "Pain in Dias",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
+          "status": "tba",
+          "matches": []
         },
         {
           "gw": 20,
           "label": "Round 3",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 5171746,
-                "name": "Soucek Sadness",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 7067293,
-                "name": "Kayode Ugly",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 8444994,
-                "name": "Silverware Foxes *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3523822,
-                "name": "Pain in Dias",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1552043,
-                "name": "Respect The CV ****",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 5291090,
-                "name": "Change Name",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
+          "status": "tba",
+          "matches": []
         },
         {
           "gw": 22,
           "label": "Round 4",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 5171746,
-                "name": "Soucek Sadness",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 5291090,
-                "name": "Change Name",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 8444994,
-                "name": "Silverware Foxes *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 7067293,
-                "name": "Kayode Ugly",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1552043,
-                "name": "Respect The CV ****",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3523822,
-                "name": "Pain in Dias",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
+          "status": "tba",
+          "matches": []
         },
         {
           "gw": 24,
           "label": "Round 5",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 5171746,
-                "name": "Soucek Sadness",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3523822,
-                "name": "Pain in Dias",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 8444994,
-                "name": "Silverware Foxes *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 1552043,
-                "name": "Respect The CV ****",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 7067293,
-                "name": "Kayode Ugly",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 5291090,
-                "name": "Change Name",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
+          "status": "tba",
+          "matches": []
         }
       ],
       "standings": [
@@ -367,7 +147,7 @@
           "points_against": 0,
           "cup_points": 0,
           "position": 1,
-          "qualified": true
+          "qualified": false
         },
         {
           "entry_id": 8444994,
@@ -381,7 +161,7 @@
           "points_against": 0,
           "cup_points": 0,
           "position": 2,
-          "qualified": true
+          "qualified": false
         },
         {
           "entry_id": 1552043,
@@ -395,7 +175,7 @@
           "points_against": 0,
           "cup_points": 0,
           "position": 3,
-          "qualified": true
+          "qualified": false
         },
         {
           "entry_id": 7067293,
@@ -409,7 +189,7 @@
           "points_against": 0,
           "cup_points": 0,
           "position": 4,
-          "qualified": true
+          "qualified": false
         },
         {
           "entry_id": 5291090,
@@ -496,8 +276,26 @@
                 "vice_pts": null
               },
               "away": {
+                "entry_id": 3285103,
+                "name": "Super Park Rateta FC",
+                "score": null,
+                "captain_pts": null,
+                "vice_pts": null
+              },
+              "result": null,
+              "status": "upcoming"
+            },
+            {
+              "home": {
                 "entry_id": 1442119,
                 "name": "GVG XI *",
+                "score": null,
+                "captain_pts": null,
+                "vice_pts": null
+              },
+              "away": {
+                "entry_id": 153220,
+                "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -516,24 +314,6 @@
               "away": {
                 "entry_id": 6815970,
                 "name": "Tonali-tarian",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 153220,
-                "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3285103,
-                "name": "Super Park Rateta FC",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -546,246 +326,26 @@
         {
           "gw": 18,
           "label": "Round 2",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 5194548,
-                "name": "Habibi Jeebies",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 153220,
-                "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 6815970,
-                "name": "Tonali-tarian",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3285103,
-                "name": "Super Park Rateta FC",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
+          "status": "tba",
+          "matches": []
         },
         {
           "gw": 20,
           "label": "Round 3",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 6815970,
-                "name": "Tonali-tarian",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3285103,
-                "name": "Super Park Rateta FC",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 5194548,
-                "name": "Habibi Jeebies",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 153220,
-                "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
+          "status": "tba",
+          "matches": []
         },
         {
           "gw": 22,
           "label": "Round 4",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 153220,
-                "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 6815970,
-                "name": "Tonali-tarian",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 5194548,
-                "name": "Habibi Jeebies",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3285103,
-                "name": "Super Park Rateta FC",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
+          "status": "tba",
+          "matches": []
         },
         {
           "gw": 24,
           "label": "Round 5",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 3285103,
-                "name": "Super Park Rateta FC",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 5194548,
-                "name": "Habibi Jeebies",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 6815970,
-                "name": "Tonali-tarian",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 153220,
-                "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
+          "status": "tba",
+          "matches": []
         }
       ],
       "standings": [
@@ -801,7 +361,7 @@
           "points_against": 0,
           "cup_points": 0,
           "position": 1,
-          "qualified": true
+          "qualified": false
         },
         {
           "entry_id": 1442119,
@@ -815,7 +375,7 @@
           "points_against": 0,
           "cup_points": 0,
           "position": 2,
-          "qualified": true
+          "qualified": false
         },
         {
           "entry_id": 5194548,
@@ -829,7 +389,7 @@
           "points_against": 0,
           "cup_points": 0,
           "position": 3,
-          "qualified": true
+          "qualified": false
         },
         {
           "entry_id": 6815970,
@@ -843,7 +403,7 @@
           "points_against": 0,
           "cup_points": 0,
           "position": 4,
-          "qualified": true
+          "qualified": false
         },
         {
           "entry_id": 153220,
@@ -877,449 +437,20 @@
       "advance": 4
     }
   },
-  "groups2": {
-    "C": {
-      "teams": [
-        {
-          "entry_id": 5171746,
-          "name": "Soucek Sadness",
-          "manager": "Sam Haseltine"
-        },
-        {
-          "entry_id": 1442119,
-          "name": "GVG XI *",
-          "manager": "George Georgiou"
-        },
-        {
-          "entry_id": 1552043,
-          "name": "Respect The CV ****",
-          "manager": "Joe Wilson"
-        },
-        {
-          "entry_id": 6815970,
-          "name": "Tonali-tarian",
-          "manager": "Dominic Byrne"
-        }
-      ],
-      "fixtures": [
-        {
-          "gw": 26,
-          "label": "Round 1",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 5171746,
-                "name": "Soucek Sadness",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1552043,
-                "name": "Respect The CV ****",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 6815970,
-                "name": "Tonali-tarian",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
-        },
-        {
-          "gw": 28,
-          "label": "Round 2",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 5171746,
-                "name": "Soucek Sadness",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 1552043,
-                "name": "Respect The CV ****",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 6815970,
-                "name": "Tonali-tarian",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
-        },
-        {
-          "gw": 30,
-          "label": "Round 3",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 5171746,
-                "name": "Soucek Sadness",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 6815970,
-                "name": "Tonali-tarian",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 1552043,
-                "name": "Respect The CV ****",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
-        }
-      ],
-      "standings": [
-        {
-          "entry_id": 5171746,
-          "name": "Soucek Sadness",
-          "manager": "Sam Haseltine",
-          "played": 0,
-          "won": 0,
-          "drawn": 0,
-          "lost": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "cup_points": 0,
-          "position": 1,
-          "qualified": true
-        },
-        {
-          "entry_id": 1442119,
-          "name": "GVG XI *",
-          "manager": "George Georgiou",
-          "played": 0,
-          "won": 0,
-          "drawn": 0,
-          "lost": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "cup_points": 0,
-          "position": 2,
-          "qualified": true
-        },
-        {
-          "entry_id": 1552043,
-          "name": "Respect The CV ****",
-          "manager": "Joe Wilson",
-          "played": 0,
-          "won": 0,
-          "drawn": 0,
-          "lost": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "cup_points": 0,
-          "position": 3,
-          "qualified": false
-        },
-        {
-          "entry_id": 6815970,
-          "name": "Tonali-tarian",
-          "manager": "Dominic Byrne",
-          "played": 0,
-          "won": 0,
-          "drawn": 0,
-          "lost": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "cup_points": 0,
-          "position": 4,
-          "qualified": false
-        }
-      ],
-      "advance": 2
-    },
-    "D": {
-      "teams": [
-        {
-          "entry_id": 6415977,
-          "name": "Call the Tzolis",
-          "manager": "Adam Georghiou"
-        },
-        {
-          "entry_id": 8444994,
-          "name": "Silverware Foxes *",
-          "manager": "Charles Smith"
-        },
-        {
-          "entry_id": 5194548,
-          "name": "Habibi Jeebies",
-          "manager": "Arun Quayum"
-        },
-        {
-          "entry_id": 7067293,
-          "name": "Kayode Ugly",
-          "manager": "Ed Pragnell"
-        }
-      ],
-      "fixtures": [
-        {
-          "gw": 26,
-          "label": "Round 1",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 8444994,
-                "name": "Silverware Foxes *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 5194548,
-                "name": "Habibi Jeebies",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 7067293,
-                "name": "Kayode Ugly",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
-        },
-        {
-          "gw": 28,
-          "label": "Round 2",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 5194548,
-                "name": "Habibi Jeebies",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 8444994,
-                "name": "Silverware Foxes *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 7067293,
-                "name": "Kayode Ugly",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
-        },
-        {
-          "gw": 30,
-          "label": "Round 3",
-          "status": "upcoming",
-          "matches": [
-            {
-              "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 7067293,
-                "name": "Kayode Ugly",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            },
-            {
-              "home": {
-                "entry_id": 8444994,
-                "name": "Silverware Foxes *",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "away": {
-                "entry_id": 5194548,
-                "name": "Habibi Jeebies",
-                "score": null,
-                "captain_pts": null,
-                "vice_pts": null
-              },
-              "result": null,
-              "status": "upcoming"
-            }
-          ]
-        }
-      ],
-      "standings": [
-        {
-          "entry_id": 6415977,
-          "name": "Call the Tzolis",
-          "manager": "Adam Georghiou",
-          "played": 0,
-          "won": 0,
-          "drawn": 0,
-          "lost": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "cup_points": 0,
-          "position": 1,
-          "qualified": true
-        },
-        {
-          "entry_id": 8444994,
-          "name": "Silverware Foxes *",
-          "manager": "Charles Smith",
-          "played": 0,
-          "won": 0,
-          "drawn": 0,
-          "lost": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "cup_points": 0,
-          "position": 2,
-          "qualified": true
-        },
-        {
-          "entry_id": 5194548,
-          "name": "Habibi Jeebies",
-          "manager": "Arun Quayum",
-          "played": 0,
-          "won": 0,
-          "drawn": 0,
-          "lost": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "cup_points": 0,
-          "position": 3,
-          "qualified": false
-        },
-        {
-          "entry_id": 7067293,
-          "name": "Kayode Ugly",
-          "manager": "Ed Pragnell",
-          "played": 0,
-          "won": 0,
-          "drawn": 0,
-          "lost": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "cup_points": 0,
-          "position": 4,
-          "qualified": false
-        }
-      ],
-      "advance": 2
-    }
-  },
+  "groups2": null,
   "knockout": {
     "semi_finals": [
       {
         "label": "Semi-Final 1",
         "team_a": {
-          "entry_id": 5171746,
-          "name": "Soucek Sadness",
-          "manager": "Sam Haseltine"
+          "entry_id": null,
+          "name": "TBD",
+          "manager": ""
         },
         "team_b": {
-          "entry_id": 8444994,
-          "name": "Silverware Foxes *",
-          "manager": "Charles Smith"
+          "entry_id": null,
+          "name": "TBD",
+          "manager": ""
         },
         "legs": [
           {
@@ -1342,14 +473,14 @@
       {
         "label": "Semi-Final 2",
         "team_a": {
-          "entry_id": 1442119,
-          "name": "GVG XI *",
-          "manager": "George Georgiou"
+          "entry_id": null,
+          "name": "TBD",
+          "manager": ""
         },
         "team_b": {
-          "entry_id": 6415977,
-          "name": "Call the Tzolis",
-          "manager": "Adam Georghiou"
+          "entry_id": null,
+          "name": "TBD",
+          "manager": ""
         },
         "legs": [
           {
