@@ -1731,6 +1731,24 @@
     .league-table tbody tr.my-team-row:hover > td { background: rgba(0,255,135,0.2); }
     /* ── Monthly trade order ── */
     .pitch-error { padding: 0.8rem 1rem; font-size: 0.8rem; color: var(--muted); line-height: 1.45; text-align: center; }
+    .cup-live-strip { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 0.35rem 0.75rem; padding: 0.45rem 0.75rem 0.55rem; font-size: 0.7rem; color: var(--muted); border-top: 1px dashed var(--border); }
+    .cup-live-strip .cls-wait { grid-column: 1 / -1; text-align: center; font-style: italic; }
+    .cls-side { min-width: 0; }
+    .cls-side.home { text-align: right; } .cls-side.away { text-align: left; }
+    .cls-count { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; font-weight: 700; }
+    .cls-side.home .cls-count { justify-content: flex-end; }
+    .cls-playing { color: var(--win, #16a34a); } .cls-tostart { color: var(--purple); } .cls-done { color: var(--muted); font-weight: 600; }
+    .cls-names { font-size: 0.64rem; line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
+    .cls-tb { grid-column: 1 / -1; order: 3; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; text-align: center; padding: 0.25rem 0.6rem; border-radius: 8px; background: var(--surface2); }
+    .cls-tb.level { background: rgba(245,158,11,0.16); color: #92400e; }
+    .cls-tb-label { font-size: 0.58rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cls-tb-vals { font-weight: 700; color: var(--text); }
+    .cls-tb-sep { color: var(--muted); margin: 0 0.3rem; font-weight: 500; }
+    .final-hero .cup-live-strip { border-top-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.8); margin-top: 0.6rem; }
+    .final-hero .cls-tb { background: rgba(255,255,255,0.12); } .final-hero .cls-tb-vals { color: #fff; }
+    .cup-live-table-note { display: flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.75rem; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--purple); }
+    .cup-move { margin-left: 6px; font-size: 0.62rem; font-weight: 800; }
+    .cup-move.up { color: var(--win, #16a34a); } .cup-move.down { color: var(--red, #dc2626); }
     .round-tba { padding: 0.7rem 0.9rem; font-size: 0.8rem; color: var(--muted); font-style: italic; }
     .trade-intro { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 1.25rem; }
     .trade-loading { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem 0; }
@@ -2646,7 +2664,9 @@ function buildStandingsTable(standings, advance = 2) {
       el('div', {},
         el('div', { className: 'team-name' },
           s.name,
-          s.qualified ? el('span', { className: 'qualified-pill', style: 'margin-left:6px' }, 'Q') : null
+          s.qualified ? el('span', { className: 'qualified-pill', style: 'margin-left:6px' }, 'Q') : null,
+          s.move > 0 ? el('span', { className: 'cup-move up', title: `Up ${s.move}` }, `▲${s.move}`) : null,
+          s.move < 0 ? el('span', { className: 'cup-move down', title: `Down ${-s.move}` }, `▼${-s.move}`) : null
         ),
         el('div', { className: 'manager-name' }, s.manager)
       )
@@ -2886,6 +2906,7 @@ function buildFixtures(fixtures, liveGW) {
           el('div', { style: `font-weight:${aWon?'700':'500'};color:${aWon?'var(--text)':'var(--muted)'}` }, a.name)
         )
       ));
+      if (isLiveRound) matchesDiv.appendChild(buildCupLiveStrip(h.entry_id, a.entry_id, round.gw, true));
       matchesDiv.appendChild(squadsBtn);
       matchesDiv.appendChild(pitchWrap);
     });
@@ -2896,13 +2917,17 @@ function buildFixtures(fixtures, liveGW) {
 
 function buildGroupCard(label, group, liveGW) {
   const advance = group.advance || 2;
+  const tableHost = el('div', { className: 'group-table-host' }, buildStandingsTable(group.standings, advance));
+  // A round of this group is being played right now: let the live poll redraw the table.
+  if (liveGW && (group.fixtures || []).some(r => r.gw === liveGW && r.status !== 'complete' && r.matches.length))
+    _cupLiveGroups.push({ group, host: tableHost, advance, gw: liveGW });
   return el('div', { className: 'group-card' },
     el('div', { className: 'group-header' },
       el('div', { className: 'group-badge' }, label),
       el('h2', {}, `Group ${label}`),
       el('span', { className: 'group-advance-note' }, `top ${advance} advance`)
     ),
-    buildStandingsTable(group.standings, advance),
+    tableHost,
     buildFixtures(group.fixtures, liveGW)
   );
 }
@@ -2945,6 +2970,7 @@ function buildSFCard(sf, liveGW) {
     const { btn: sfSquadsBtn, wrap: sfPitchWrap } = makeSquadsToggle(
       ta.entry_id, ta.name, tb.entry_id, tb.name, leg.gw
     );
+    if (isLiveLeg) legsDiv.appendChild(buildCupLiveStrip(ta.entry_id, tb.entry_id, leg.gw, false));
     legsDiv.appendChild(sfSquadsBtn);
     legsDiv.appendChild(sfPitchWrap);
   });
@@ -3012,7 +3038,7 @@ function buildFinalHero(final, liveGW) {
       ? el('div', { className: 'final-hero-banner' }, `Final kicks off Gameweek ${final.gw} — who lifts the trophy?`)
       : winner
         ? el('div', { className: 'final-hero-banner champion' }, `${winner.name} are champions!`)
-        : null;
+        : el('div', { className: 'final-hero-banner' }, 'Level on score, captain and vice-captain. Over to the commissioner.');
 
   return el('div', { className: 'final-hero' },
     el('div', { className: 'final-hero-label' }, 'Grand Final'),
@@ -3028,6 +3054,7 @@ function buildFinalHero(final, liveGW) {
         el('div', { className: 'final-hero-manager' }, tb.manager || '')
       )
     ),
+    isLive ? buildCupLiveStrip(ta.entry_id, tb.entry_id, final.gw, true) : null,
     banner
   );
 }
@@ -3776,11 +3803,143 @@ function stopLivePoll() {
 let _cupLiveInterval = null;
 let _cupLiveGW = null;
 
-async function calcCupScore(entryId, gw, liveMap) {
+// Live cup details for one manager: cup score (starting XI, no captain bonus),
+// captain/vice raw points for the tiebreak, and who's still to play.
+async function cupLiveDetails(entryId, gw, liveMap, status) {
   const picks = await getPicks(entryId, gw);
-  return picks.picks
-    .filter(p => p.position <= 11)
-    .reduce((s, p) => s + (liveMap[p.element] || 0), 0);
+  const nameOf = (id) => (status.playerName[id] || String(id));
+  const d = { score: 0, cap: null, vice: null, playing: [], toStart: [] };
+  picks.picks.forEach(p => {
+    const pts = liveMap[p.element] || 0;
+    if (p.position <= 11) {
+      d.score += pts;
+      const fx = status.teamFixtures[status.playerTeam[p.element]] || [];
+      // Same rule as the league table: "playing" = match in progress right now.
+      if (fx.some(f => f.started && !f.finished && !f.finished_provisional)) d.playing.push(nameOf(p.element));
+      else if (fx.some(f => !f.started)) d.toStart.push(nameOf(p.element));
+    }
+    if (p.is_captain) d.cap = { name: nameOf(p.element), pts };
+    if (p.is_vice_captain) d.vice = { name: nameOf(p.element), pts };
+  });
+  return d;
+}
+
+function cupFixtureStatus(bs, fixtures) {
+  const playerTeam = {}, playerName = {}, teamFixtures = {};
+  (bs.elements || []).forEach(e => { playerTeam[e.id] = e.team; playerName[e.id] = e.web_name; });
+  (fixtures || []).forEach(f => [f.team_h, f.team_a].forEach(tid => {
+    (teamFixtures[tid] = teamFixtures[tid] || []).push(f);
+  }));
+  return { playerTeam, playerName, teamFixtures };
+}
+
+// Cup tiebreak order for one match: score, then captain points, then vice points.
+function cupMatchResult(h, a) {
+  const cmp = (x, y) => (x > y ? 'home' : y > x ? 'away' : null);
+  return cmp(h.score, a.score)
+    || cmp(h.cap ? h.cap.pts : 0, a.cap ? a.cap.pts : 0)
+    || cmp(h.vice ? h.vice.pts : 0, a.vice ? a.vice.pts : 0)
+    || 'draw';
+}
+
+// Group order: cup points; level teams by head-to-head; a 3+ way tie by wins
+// among them (a loop leaves them equal), then total points scored.
+// Mirrors build_standings() in build_cup_data.py.
+function sortCupStandings(records, h2h) {
+  const beat = (a, b) => h2h[a] && h2h[a][b] === 'win';
+  records.sort((a, b) => b.cup_points - a.cup_points || b.points_for - a.points_for);
+  const out = [];
+  for (let i = 0; i < records.length;) {
+    let j = i;
+    while (j < records.length && records[j].cup_points === records[i].cup_points) j++;
+    const tied = records.slice(i, j);
+    if (tied.length === 2) {
+      const [a, b] = tied;
+      if (beat(a.entry_id, b.entry_id)) out.push(a, b);
+      else if (beat(b.entry_id, a.entry_id)) out.push(b, a);
+      else out.push(...tied.sort((x, y) => y.points_for - x.points_for));
+    } else if (tied.length > 2) {
+      const ids = tied.map(r => r.entry_id);
+      const wins = r => ids.filter(x => x !== r.entry_id && beat(r.entry_id, x)).length;
+      out.push(...tied.sort((x, y) => wins(y) - wins(x) || y.points_for - x.points_for));
+    } else out.push(...tied);
+    i = j;
+  }
+  return out;
+}
+
+// The group table "as it stands": completed rounds plus the live round's current scores.
+function liveGroupStandings(group, gw, details) {
+  const recs = {}, h2h = {};
+  (group.teams || []).forEach(tm => {
+    recs[tm.entry_id] = { entry_id: tm.entry_id, name: tm.name, manager: tm.manager,
+      played: 0, won: 0, drawn: 0, lost: 0, points_for: 0, points_against: 0, cup_points: 0 };
+    h2h[tm.entry_id] = {};
+  });
+  const apply = (hid, aid, hs, as, result) => {
+    const H = recs[hid], A = recs[aid];
+    if (!H || !A) return;
+    H.played++; A.played++;
+    H.points_for += hs; H.points_against += as; A.points_for += as; A.points_against += hs;
+    if (result === 'home') { H.won++; A.lost++; H.cup_points += 2; h2h[hid][aid] = 'win'; h2h[aid][hid] = 'loss'; }
+    else if (result === 'away') { A.won++; H.lost++; A.cup_points += 2; h2h[aid][hid] = 'win'; h2h[hid][aid] = 'loss'; }
+    else { H.drawn++; A.drawn++; H.cup_points++; A.cup_points++; h2h[hid][aid] = h2h[aid][hid] = 'draw'; }
+  };
+  (group.fixtures || []).forEach(r => r.matches.forEach(m => {
+    if (r.status === 'complete' && m.status === 'complete') {
+      apply(m.home.entry_id, m.away.entry_id, m.home.score, m.away.score, m.result);
+    } else if (r.gw === gw) {
+      const h = details[m.home.entry_id], a = details[m.away.entry_id];
+      if (h && a) apply(m.home.entry_id, m.away.entry_id, h.score, a.score, cupMatchResult(h, a));
+    }
+  }));
+  const before = {};
+  (group.standings || []).forEach(s => { before[s.entry_id] = s.position; });
+  return sortCupStandings(Object.values(recs), h2h).map((r, i) => ({
+    ...r, position: i + 1, qualified: false,
+    move: before[r.entry_id] != null ? before[r.entry_id] - (i + 1) : 0,
+  }));
+}
+
+// Groups with a round in progress register their table here so the live poll can redraw it.
+let _cupLiveGroups = [];
+
+function buildCupLiveStrip(homeId, awayId, gw, tiebreak) {
+  const strip = el('div', { className: 'cup-live-strip' },
+    el('span', { className: 'cls-wait' }, 'Live details loading…'));
+  strip.dataset.stripHome = String(homeId);
+  strip.dataset.stripAway = String(awayId);
+  strip.dataset.stripGw = String(gw);
+  strip.dataset.stripTb = tiebreak ? '1' : '';
+  return strip;
+}
+
+function fillCupLiveStrip(strip, h, a) {
+  const side = (d, align) => {
+    const done = !d.playing.length && !d.toStart.length;
+    const parts = [];
+    if (d.playing.length) parts.push(el('span', { className: 'cls-playing' }, `▶ ${d.playing.length} playing`));
+    if (d.toStart.length) parts.push(el('span', { className: 'cls-tostart' }, `${d.toStart.length} to play`));
+    const left = [...d.playing, ...d.toStart];
+    return el('div', { className: `cls-side ${align}` },
+      el('div', { className: 'cls-count' }, ...(done ? [el('span', { className: 'cls-done' }, 'All played')] : parts)),
+      left.length ? el('div', { className: 'cls-names' }, left.join(', ')) : null);
+  };
+  let mid = null;
+  if (strip.dataset.stripTb) {
+    const level = h.score === a.score;
+    const capLevel = (h.cap ? h.cap.pts : 0) === (a.cap ? a.cap.pts : 0);
+    const useVice = level && capLevel;
+    const x = useVice ? h.vice : h.cap, y = useVice ? a.vice : a.cap;
+    mid = el('div', { className: 'cls-tb' + (level ? ' level' : '') },
+      el('div', { className: 'cls-tb-label' }, level ? (useVice ? 'Level · vice-captains decide' : 'Level · captains decide') : 'If level'),
+      el('div', { className: 'cls-tb-vals' },
+        `${x ? x.name : '—'} ${x ? x.pts : 0}`, el('span', { className: 'cls-tb-sep' }, 'v'), `${y ? y.pts : 0} ${y ? y.name : '—'}`));
+  }
+  strip.innerHTML = '';
+  strip.appendChild(side(h, 'home'));
+  if (mid) strip.appendChild(mid);
+  strip.appendChild(side(a, 'away'));
 }
 
 async function refreshCupLiveScores() {
@@ -3796,11 +3955,33 @@ async function refreshCupLiveScores() {
   });
   if (!entryIds.size) return;
 
-  // Calculate cup scores in parallel
-  const scores = {};
+  // Calculate cup scores (plus players left and captains) in parallel
+  const bs = _bootstrap || await getBootstrap();
+  const status = cupFixtureStatus(bs, fixtures);
+  const scores = {}, details = {};
   await Promise.all([...entryIds].map(async id => {
-    scores[id] = await calcCupScore(id, gw, liveMap);
+    try {
+      details[id] = await cupLiveDetails(id, gw, liveMap, status);
+      scores[id] = details[id].score;
+    } catch (_) { /* picks not public yet: leave this side as it is */ }
   }));
+
+  // Players left + tiebreak under each live fixture
+  document.querySelectorAll(`.cup-live-strip[data-strip-gw="${gw}"]`).forEach(strip => {
+    const h = details[Number(strip.dataset.stripHome)], a = details[Number(strip.dataset.stripAway)];
+    if (h && a) fillCupLiveStrip(strip, h, a);
+  });
+
+  // Group tables "as it stands"
+  _cupLiveGroups = _cupLiveGroups.filter(g => g.host.isConnected);
+  _cupLiveGroups.forEach(g => {
+    if (g.gw !== gw) return;
+    const rows = liveGroupStandings(g.group, gw, details);
+    g.host.innerHTML = '';
+    g.host.appendChild(el('div', { className: 'cup-live-table-note' },
+      el('span', { className: 'live-dot' }), ' Live table, as it stands'));
+    g.host.appendChild(buildStandingsTable(rows, g.advance));
+  });
 
   // Update team cup score elements
   document.querySelectorAll(`[data-cup-entry][data-cup-gw="${gw}"]`).forEach(el => {
@@ -8182,6 +8363,7 @@ function buildCupFormat(stages = CUP_FORMAT_STAGES) {
 }
 
 function renderCup(data, liveGW) {
+  _cupLiveGroups = [];
   const heroAnchor = document.getElementById('final-hero-anchor');
   heroAnchor.innerHTML = '';
 
