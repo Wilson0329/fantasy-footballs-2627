@@ -404,6 +404,7 @@
     .match-team { flex: 1; }
     .match-team.home { text-align: right; font-weight: 600; }
     .match-team.away { text-align: left;  font-weight: 600; }
+    .match-manager { font-size: 0.7rem; font-weight: 400; color: var(--muted); margin-top: 1px; }
     .match-score {
       display: flex;
       align-items: center;
@@ -2851,7 +2852,7 @@ function makeSquadsToggle(entryIdA, nameA, entryIdB, nameB, gw) {
   return { btn, wrap };
 }
 
-function buildFixtures(fixtures, liveGW) {
+function buildFixtures(fixtures, liveGW, managers = {}) {
   const accordion = el('div', { className: 'fixtures-accordion' });
   // Open the round being played (first announced round not yet complete),
   // or the last completed one once everything announced is done.
@@ -2895,7 +2896,8 @@ function buildFixtures(fixtures, liveGW) {
       );
       matchesDiv.appendChild(el('div', { className: 'match-row' },
         el('div', { className: 'match-team home' },
-          el('div', { style: `font-weight:${hWon?'700':'500'};color:${hWon?'var(--text)':'var(--muted)'}` }, h.name)
+          el('div', { style: `font-weight:${hWon?'700':'500'};color:${hWon?'var(--text)':'var(--muted)'}` }, h.name),
+          managers[h.entry_id] ? el('div', { className: 'match-manager' }, managers[h.entry_id]) : null
         ),
         el('div', { className: 'match-score' },
           hScoreEl,
@@ -2903,7 +2905,8 @@ function buildFixtures(fixtures, liveGW) {
           aScoreEl
         ),
         el('div', { className: 'match-team away' },
-          el('div', { style: `font-weight:${aWon?'700':'500'};color:${aWon?'var(--text)':'var(--muted)'}` }, a.name)
+          el('div', { style: `font-weight:${aWon?'700':'500'};color:${aWon?'var(--text)':'var(--muted)'}` }, a.name),
+          managers[a.entry_id] ? el('div', { className: 'match-manager' }, managers[a.entry_id]) : null
         )
       ));
       if (isLiveRound) matchesDiv.appendChild(buildCupLiveStrip(h.entry_id, a.entry_id, round.gw, true));
@@ -2917,6 +2920,8 @@ function buildFixtures(fixtures, liveGW) {
 
 function buildGroupCard(label, group, liveGW) {
   const advance = group.advance || 2;
+  const managers = {};
+  [...(group.teams || []), ...(group.standings || [])].forEach(t => { if (t.entry_id && t.manager) managers[t.entry_id] = t.manager; });
   const tableHost = el('div', { className: 'group-table-host' }, buildStandingsTable(group.standings, advance));
   // A round of this group is being played right now: let the live poll redraw the table.
   if (liveGW && (group.fixtures || []).some(r => r.gw === liveGW && r.status !== 'complete' && r.matches.length))
@@ -2928,7 +2933,7 @@ function buildGroupCard(label, group, liveGW) {
       el('span', { className: 'group-advance-note' }, `top ${advance} advance`)
     ),
     tableHost,
-    buildFixtures(group.fixtures, liveGW)
+    buildFixtures(group.fixtures, liveGW, managers)
   );
 }
 
