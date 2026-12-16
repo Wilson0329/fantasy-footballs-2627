@@ -60,14 +60,16 @@ FINAL_GW       = 38                    # single-match final
 GROUP1_ADVANCE = 4                     # top 4 of each group of six advance
 GROUP2_ADVANCE = 2                     # top 2 of each group of four reach the semis
 
-# Round-robin fixture pattern for 6 teams (positions 1–6 within group)
-GROUP_ROUNDS = [
-    [(1, 2), (3, 4), (5, 6)],
-    [(1, 3), (2, 5), (4, 6)],
-    [(1, 4), (2, 6), (3, 5)],
-    [(1, 5), (2, 4), (3, 6)],
-    [(1, 6), (2, 3), (4, 5)],
-]
+# Stage-1 fixtures are drawn by the commissioner and announced one round at a time
+# ("CUPDATE" posts), so only announced rounds are listed here. Pairs are positions
+# within the group (1 = best-placed after GW15). A round that isn't listed shows as
+# "to be announced". Add each new round here when it's posted.
+#   Group A: 1 Sam, 2 Charles, 3 Joe, 4 Ed, 5 Jason, 6 Alex
+#   Group B: 1 Adam, 2 George, 3 Arun, 4 Dom, 5 Ant, 6 Dave
+ANNOUNCED_FIXTURES = {
+    16: {"A": [(1, 6), (2, 5), (3, 4)],   # Sam v Alex | Charles v Jason | Joe v Ed
+         "B": [(1, 6), (2, 5), (3, 4)]},  # Adam v Dave | George v Ant | Arun v Dom
+}
 # Round-robin fixture pattern for 4 teams (positions 1–4 within group)
 GROUP4_ROUNDS = [
     [(1, 2), (3, 4)],
@@ -223,7 +225,8 @@ def get_first_fixture_by_team(gw):
 
 # ─── Group stage ─────────────────────────────────────────────────────────────
 
-def build_group(group_label, group_teams, bootstrap, rounds=GROUP_ROUNDS, gws=GROUP_GWS, advance=2):
+def build_group(group_label, group_teams, bootstrap, rounds=None, gws=GROUP_GWS, advance=2):
+    """rounds=None → use the commissioner's ANNOUNCED_FIXTURES for each gw (stage 1)."""
     print(f"\nBuilding Group {group_label} ({len(group_teams)} teams, top {advance} advance)...")
 
     ranked = {i + 1: group_teams[i] for i in range(len(group_teams))}
@@ -237,10 +240,17 @@ def build_group(group_label, group_teams, bootstrap, rounds=GROUP_ROUNDS, gws=GR
 
     h2h = {t["entry_id"]: {t2["entry_id"]: None for t2 in group_teams} for t in group_teams}
 
-    for round_idx, round_fixtures in enumerate(rounds):
-        if round_idx >= len(gws):
-            break
-        gw = gws[round_idx]
+    for round_idx, gw in enumerate(gws):
+        if rounds is not None:
+            if round_idx >= len(rounds):
+                break
+            round_fixtures = rounds[round_idx]
+        else:
+            round_fixtures = ANNOUNCED_FIXTURES.get(gw, {}).get(group_label)
+            if not round_fixtures:
+                fixtures.append({"gw": gw, "label": f"Round {round_idx + 1}",
+                                 "status": "tba", "matches": []})
+                continue
         finished = gw_is_finished(bootstrap, gw)
         matches = []
 
@@ -390,6 +400,23 @@ def build_second_round(group_a_standings, group_b_standings, bootstrap):
 
 # ─── Knockout ─────────────────────────────────────────────────────────────────
 
+TBD = {"entry_id": None, "name": "TBD", "manager": ""}
+
+
+def empty_knockout():
+    """Semis and final with no teams yet (shown as 'to be decided')."""
+    return {
+        "semi_finals": [
+            {"label": f"Semi-Final {i + 1}", "team_a": dict(TBD), "team_b": dict(TBD),
+             "legs": [{"gw": gw, "score_a": None, "score_b": None, "status": "upcoming"} for gw in SEMI_GWS],
+             "aggregate_a": 0, "aggregate_b": 0, "winner": None}
+            for i in range(2)
+        ],
+        "final": {"gw": FINAL_GW, "team_a": dict(TBD), "team_b": dict(TBD),
+                  "score_a": None, "score_b": None, "winner": None, "status": "upcoming"},
+    }
+
+
 def build_knockout(group_a_standings, group_b_standings, bootstrap):
     print("\nBuilding knockout stage...")
 
@@ -528,14 +555,34 @@ def main():
     group_b_teams = seeding[6:]
 
     # Round 1 — two groups of six, top 4 of each advance
-    group_a = build_group("A", group_a_teams, bootstrap, rounds=GROUP_ROUNDS, gws=GROUP_GWS, advance=GROUP1_ADVANCE)
-    group_b = build_group("B", group_b_teams, bootstrap, rounds=GROUP_ROUNDS, gws=GROUP_GWS, advance=GROUP1_ADVANCE)
+    group_a = build_group("A", group_a_teams, bootstrap, gws=GROUP_GWS, advance=GROUP1_ADVANCE)
+    group_b = build_group("B", group_b_teams, bootstrap, gws=GROUP_GWS, advance=GROUP1_ADVANCE)
 
-    # Round 2 — re-seed the eight qualifiers into two groups of four, top 2 advance
-    second = build_second_round(group_a["standings"], group_b["standings"], bootstrap)
+    # Later stages only exist once the stage before them is complete. Until then
+    # they're left empty (the site shows them as "to be decided"), rather than a
+    # bracket guessed from a half-played table.
+    def all_played(fixtures):
+        return bool(fixtures) and all(f["status"] == "complete" for f in fixtures)
+
+    stage1_done = all_played(group_a["fixtures"]) and all_played(group_b["fixtures"])
+    for g in (group_a, group_b):
+        for row in g["standings"]:
+            row["qualified"] = stage1_done and row["qualified"]
+
+    second = None
+    if stage1_done:
+        # Round 2 — re-seed the eight qualifiers into two groups of four, top 2 advance
+        second = build_second_round(group_a["standings"], group_b["standings"], bootstrap)
+
+    stage2_done = bool(second) and all_played(second["C"]["fixtures"]) and all_played(second["D"]["fixtures"])
+    if second:
+        for g in second.values():
+            for row in g["standings"]:
+                row["qualified"] = stage2_done and row["qualified"]
 
     # Knockout — semis + final, fed by the second-round group standings
-    knockout = build_knockout(second["C"]["standings"], second["D"]["standings"], bootstrap)
+    knockout = build_knockout(second["C"]["standings"], second["D"]["standings"], bootstrap) \
+        if stage2_done else empty_knockout()
 
     cup_data = {
         "metadata": {
@@ -550,10 +597,7 @@ def main():
             "A": group_a,
             "B": group_b,
         },
-        "groups2": {
-            "C": second["C"],
-            "D": second["D"],
-        },
+        "groups2": second,   # None until the group stage is finished
         "knockout": knockout,
     }
 
@@ -563,8 +607,11 @@ def main():
     print(f"\nDone! Written to {args.output}")
     print(f"Round 1 — Group A advance: {[s['name'] for s in group_a['standings'] if s['qualified']]}")
     print(f"Round 1 — Group B advance: {[s['name'] for s in group_b['standings'] if s['qualified']]}")
-    print(f"Round 2 — Group C: {[t['name'] for t in second['C']['teams']]}")
-    print(f"Round 2 — Group D: {[t['name'] for t in second['D']['teams']]}")
+    if second:
+        print(f"Round 2 — Group C: {[t['name'] for t in second['C']['teams']]}")
+        print(f"Round 2 — Group D: {[t['name'] for t in second['D']['teams']]}")
+    else:
+        print("Round 2 — to be decided (group stage still in progress)")
 
 
 if __name__ == "__main__":
