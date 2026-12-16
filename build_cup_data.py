@@ -69,6 +69,14 @@ GROUP2_ADVANCE = 2                     # top 2 of each group of four reach the s
 ANNOUNCED_FIXTURES = {
     16: {"A": [(1, 6), (2, 5), (3, 4)],   # Sam v Alex | Charles v Jason | Joe v Ed
          "B": [(1, 6), (2, 5), (3, 4)]},  # Adam v Dave | George v Ant | Arun v Dom
+    18: {"A": [(1, 5), (4, 6), (2, 3)],   # Sam v Jason | Ed v Alex | Charles v Joe
+         "B": [(1, 5), (4, 6), (2, 3)]},  # Adam v Ant | Dom v Dave | George v Arun
+    20: {"A": [(1, 4), (5, 3), (6, 2)],   # Sam v Ed | Jason v Joe | Alex v Charles
+         "B": [(1, 4), (5, 3), (6, 2)]},  # Adam v Dom | Ant v Arun | Dave v George
+    22: {"A": [(1, 3), (4, 2), (5, 6)],   # Sam v Joe | Ed v Charles | Jason v Alex
+         "B": [(1, 3), (4, 2), (5, 6)]},  # Adam v Arun | Dom v George | Ant v Dave
+    24: {"A": [(1, 2), (3, 6), (4, 5)],   # Sam v Charles | Joe v Alex | Ed v Jason
+         "B": [(1, 2), (3, 6), (4, 5)]},  # Adam v George | Arun v Dave | Dom v Ant
 }
 # Round-robin fixture pattern for 4 teams (positions 1–4 within group)
 GROUP4_ROUNDS = [
