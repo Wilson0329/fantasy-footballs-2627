@@ -1,7 +1,7 @@
 {
   "metadata": {
     "league_id": 271949,
-    "last_updated": "2026-12-19",
+    "last_updated": "2026-12-20",
     "current_gw": 16,
     "season": "2026/27",
     "stats_from_gw": 6
@@ -1834,8 +1834,8 @@
       "entry_id": 7067293,
       "name": "Kayode Ugly",
       "manager": "Ed Pragnell",
-      "total_bench_points": 89,
-      "avg_bench_per_gw": 8.1,
+      "total_bench_points": 87,
+      "avg_bench_per_gw": 7.9,
       "by_gw": [
         {
           "gw": 6,
@@ -1879,7 +1879,7 @@
         },
         {
           "gw": 16,
-          "bench_pts": 0
+          "bench_pts": -2
         }
       ]
     },
@@ -1887,8 +1887,8 @@
       "entry_id": 3285103,
       "name": "Super Park Rateta FC",
       "manager": "David Pontin",
-      "total_bench_points": 75,
-      "avg_bench_per_gw": 6.8,
+      "total_bench_points": 79,
+      "avg_bench_per_gw": 7.2,
       "by_gw": [
         {
           "gw": 6,
@@ -1932,7 +1932,60 @@
         },
         {
           "gw": 16,
-          "bench_pts": 0
+          "bench_pts": 4
+        }
+      ]
+    },
+    {
+      "entry_id": 5171746,
+      "name": "Soucek Sadness",
+      "manager": "Sam Haseltine",
+      "total_bench_points": 74,
+      "avg_bench_per_gw": 6.7,
+      "by_gw": [
+        {
+          "gw": 6,
+          "bench_pts": 8
+        },
+        {
+          "gw": 7,
+          "bench_pts": 5
+        },
+        {
+          "gw": 8,
+          "bench_pts": 19
+        },
+        {
+          "gw": 9,
+          "bench_pts": 4
+        },
+        {
+          "gw": 10,
+          "bench_pts": 4
+        },
+        {
+          "gw": 11,
+          "bench_pts": 3
+        },
+        {
+          "gw": 12,
+          "bench_pts": 10
+        },
+        {
+          "gw": 13,
+          "bench_pts": 3
+        },
+        {
+          "gw": 14,
+          "bench_pts": 6
+        },
+        {
+          "gw": 15,
+          "bench_pts": 3
+        },
+        {
+          "gw": 16,
+          "bench_pts": 9
         }
       ]
     },
@@ -1990,64 +2043,11 @@
       ]
     },
     {
-      "entry_id": 5171746,
-      "name": "Soucek Sadness",
-      "manager": "Sam Haseltine",
-      "total_bench_points": 65,
-      "avg_bench_per_gw": 5.9,
-      "by_gw": [
-        {
-          "gw": 6,
-          "bench_pts": 8
-        },
-        {
-          "gw": 7,
-          "bench_pts": 5
-        },
-        {
-          "gw": 8,
-          "bench_pts": 19
-        },
-        {
-          "gw": 9,
-          "bench_pts": 4
-        },
-        {
-          "gw": 10,
-          "bench_pts": 4
-        },
-        {
-          "gw": 11,
-          "bench_pts": 3
-        },
-        {
-          "gw": 12,
-          "bench_pts": 10
-        },
-        {
-          "gw": 13,
-          "bench_pts": 3
-        },
-        {
-          "gw": 14,
-          "bench_pts": 6
-        },
-        {
-          "gw": 15,
-          "bench_pts": 3
-        },
-        {
-          "gw": 16,
-          "bench_pts": 0
-        }
-      ]
-    },
-    {
       "entry_id": 8444994,
       "name": "Silverware Foxes *",
       "manager": "Charles Smith",
-      "total_bench_points": 57,
-      "avg_bench_per_gw": 5.2,
+      "total_bench_points": 61,
+      "avg_bench_per_gw": 5.5,
       "by_gw": [
         {
           "gw": 6,
@@ -2091,7 +2091,7 @@
         },
         {
           "gw": 16,
-          "bench_pts": 0
+          "bench_pts": 4
         }
       ]
     },
@@ -2099,8 +2099,8 @@
       "entry_id": 1552043,
       "name": "Respect The CV ****",
       "manager": "Joe Wilson",
-      "total_bench_points": 44,
-      "avg_bench_per_gw": 4.0,
+      "total_bench_points": 45,
+      "avg_bench_per_gw": 4.1,
       "by_gw": [
         {
           "gw": 6,
@@ -2144,7 +2144,7 @@
         },
         {
           "gw": 16,
-          "bench_pts": 0
+          "bench_pts": 1
         }
       ]
     },
@@ -2311,8 +2311,8 @@
       "entry_id": 5291090,
       "name": "Change Name",
       "manager": "Jason Knightly",
-      "total_bench_points": 11,
-      "avg_bench_per_gw": 1.0,
+      "total_bench_points": 12,
+      "avg_bench_per_gw": 1.1,
       "by_gw": [
         {
           "gw": 6,
@@ -2356,7 +2356,7 @@
         },
         {
           "gw": 16,
-          "bench_pts": 0
+          "bench_pts": 1
         }
       ]
     },
