@@ -1256,9 +1256,10 @@
     }
     .player-pts-badge.live { color: #0a8754; }
     /* Player match state (applyMatchState) — league pitch + cup pitches */
-    .ms-pre img, .ms-pre .kit-img-fallback { opacity: 0.45; }
+    /* Yet to play: kit stays full strength; the badge becomes a dark kick-off-time pill,
+       clearly different from the white points badge. */
     .ms-pre .ms-pts {
-      background: rgba(255,255,255,0.8); color: #555; font-weight: 600;
+      background: rgba(20,20,30,0.72); color: #fff; font-weight: 600; box-shadow: none;
       font-size: 0.55rem; white-space: pre-line; line-height: 1.15; letter-spacing: -0.01em;
       max-width: 100%;
     }
@@ -2795,7 +2796,7 @@ function buildAddBonusTeams(fixtures) {
  * @returns {Object}             - map of player_id → display points
  */
 // ── Player match state (shared by the league pitch and every cup pitch) ──
-// pre  = his match hasn't kicked off: faded kit, kick-off time instead of a misleading 0
+// pre  = his match hasn't kicked off: dark kick-off-time pill instead of a misleading 0
 // live = match in progress: points with a pulsing green dot
 // done = finished (or blank GW / part-played double): points as normal
 function playerMatchState(teamId, fixtures) {
