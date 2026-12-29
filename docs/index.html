@@ -1255,6 +1255,16 @@
       text-align: center;
     }
     .player-pts-badge.live { color: #0a8754; }
+    /* Player match state (applyMatchState) — league pitch + cup pitches */
+    .ms-pre img, .ms-pre .kit-img-fallback { opacity: 0.45; }
+    .ms-pre .ms-pts {
+      background: rgba(255,255,255,0.8); color: #555; font-weight: 600;
+      font-size: 0.55rem; white-space: nowrap; letter-spacing: -0.01em;
+    }
+    .ms-live .ms-pts::before {
+      content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+      background: #16a34a; margin-right: 3px; vertical-align: middle; animation: pulse 1.2s infinite;
+    }
     .player-name-txt {
       font-size: 0.6rem;
       font-weight: 600;
@@ -1782,6 +1792,8 @@
     .cls-side.home .cls-count { justify-content: flex-end; }
     .cls-playing { color: var(--win, #16a34a); } .cls-tostart { color: var(--purple); } .cls-done { color: var(--muted); font-weight: 600; }
     .cls-names { font-size: 0.64rem; line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
+    .cls-name-playing { color: var(--win, #16a34a); font-weight: 600; }
+    .cls-name-tostart { color: var(--muted); }
     .cls-tb { grid-column: 1 / -1; order: 3; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; text-align: center; padding: 0.25rem 0.6rem; border-radius: 8px; background: var(--surface2); }
     .cls-tb.level { background: rgba(245,158,11,0.16); color: #92400e; }
     .cls-tb-label { font-size: 0.58rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -2784,6 +2796,39 @@ function buildAddBonusTeams(fixtures) {
  *                                 (pass empty Set or null for finished GWs)
  * @returns {Object}             - map of player_id → display points
  */
+// ── Player match state (shared by the league pitch and every cup pitch) ──
+// pre  = his match hasn't kicked off: faded kit, kick-off time instead of a misleading 0
+// live = match in progress: points with a pulsing green dot
+// done = finished (or blank GW / part-played double): points as normal
+function playerMatchState(teamId, fixtures) {
+  const mine = (fixtures || []).filter(f => f.team_h === teamId || f.team_a === teamId);
+  if (!mine.length) return { state: 'done' };
+  const fin = f => f.finished || f.finished_provisional;
+  if (mine.some(f => f.started && !fin(f))) return { state: 'live' };
+  if (mine.every(f => !f.started)) {
+    const ko = mine.map(f => f.kickoff_time).filter(Boolean).sort()[0];
+    return { state: 'pre', ko: ko ? shortKickoff(ko) : 'TBC' };
+  }
+  return { state: 'done' };
+}
+function shortKickoff(iso) {
+  const d = new Date(iso);
+  const t = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString()
+    ? t : `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${t}`;
+}
+// Call after the points text has been written (first render and every live poll):
+// it only overrides the text for players who haven't kicked off yet.
+function applyMatchState(card, ptsEl, teamId, fixtures) {
+  if (!card || !ptsEl || !Array.isArray(fixtures) || !fixtures.length) return;
+  const ms = playerMatchState(teamId, fixtures);
+  card.classList.remove('ms-pre', 'ms-live', 'ms-done');
+  card.classList.add('ms-' + ms.state);
+  ptsEl.classList.add('ms-pts');
+  if (ms.state === 'pre') { ptsEl.textContent = ms.ko; ptsEl.title = `Kicks off ${ms.ko}`; }
+  else ptsEl.removeAttribute('title');
+}
+
 function makeLiveMap(elements, addBonusTeams) {
   const map = {};
   elements.forEach(e => {
@@ -2855,13 +2900,15 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
           // snapshot so the modal pulls fresh points, and the newest fixtures we have.
           const openPlayer = () => openPlayerModal(pick.element, gw, null, playerMap, teamMap,
             (_gwFixtures && _gwFixtures.length && _gwFixtures[0].event === gw) ? _gwFixtures : fixtures);
+          // data-live-* lets the cup's 60s live poll update these in place
+          const ptsEl = el('div', { className: 'mp-pts', 'data-live-player': String(pick.element), 'data-live-gw': String(gw) }, pts);
           const playerEl = el('div', { className: 'mp-player', role: 'button', tabindex: '0',
               title: `${pm?.web_name || 'Player'}: points breakdown`, onClick: openPlayer },
             shirt,
-            // data-live-* lets the cup's 60s live poll update these in place
-            el('div', { className: 'mp-pts', 'data-live-player': String(pick.element), 'data-live-gw': String(gw) }, pts),
+            ptsEl,
             el('div', { className: 'mp-name' }, pm?.web_name || String(pick.element))
           );
+          if (pm) applyMatchState(playerEl, ptsEl, pm.team, fixtures);
           playerEl.addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlayer(); }
           });
@@ -4000,10 +4047,13 @@ function fillCupLiveStrip(strip, h, a) {
     const parts = [];
     if (d.playing.length) parts.push(el('span', { className: 'cls-playing' }, `▶ ${d.playing.length} playing`));
     if (d.toStart.length) parts.push(el('span', { className: 'cls-tostart' }, `${d.toStart.length} to play`));
-    const left = [...d.playing, ...d.toStart];
+    const names = [
+      ...d.playing.map(n => el('span', { className: 'cls-name-playing' }, n)),
+      ...d.toStart.map(n => el('span', { className: 'cls-name-tostart' }, n)),
+    ].flatMap((n, i) => (i ? [', ', n] : [n]));
     return el('div', { className: `cls-side ${align}` },
       el('div', { className: 'cls-count' }, ...(done ? [el('span', { className: 'cls-done' }, 'All played')] : parts)),
-      left.length ? el('div', { className: 'cls-names' }, left.join(', ')) : null);
+      names.length ? el('div', { className: 'cls-names' }, ...names) : null);
   };
   let mid = null;
   if (strip.dataset.stripTb) {
@@ -4079,6 +4129,8 @@ async function refreshCupLiveScores() {
       el.textContent = String(liveMap[pid]);
       el.classList.add('live');
     }
+    applyMatchState(el.closest('.mp-player, .mini-player-card, .final-bench-player'), el,
+      status.playerTeam[pid], fixtures);
   });
 
   updateLastPolled();
@@ -4884,6 +4936,12 @@ async function buildPitchView(entryId, gw, container, isLive) {
       });
     });
 
+    const paintMatchStates = (fixtures) => container.querySelectorAll('.player-card').forEach(card => {
+      const pm = playerMap[Number(card.dataset.playerId)];
+      if (pm) applyMatchState(card, card.querySelector('.player-pts-badge'), pm.team, fixtures);
+    });
+    if (isLive && liveFixtures) paintMatchStates(liveFixtures);
+
     // Register for live refresh
     _openPitchRefresh[entryId] = async () => {
       if (!_liveData) return;
@@ -4898,6 +4956,7 @@ async function buildPitchView(entryId, gw, container, isLive) {
           pBadge.classList.add('live');
         }
       });
+      if (_gwFixtures && _gwFixtures.length && _gwFixtures[0].event === gw) paintMatchStates(_gwFixtures);
     };
 
   } catch (e) {
