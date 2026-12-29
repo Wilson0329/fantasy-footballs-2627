@@ -274,7 +274,9 @@
     .mp-player {
       display: flex; flex-direction: column; align-items: center;
       width: 100%; max-width: 56px; gap: 0.05rem; padding: 0.15rem 0;
+      cursor: pointer; border-radius: 6px; transition: background 0.15s, transform 0.15s;
     }
+    .mp-player:hover, .mp-player:focus-visible { background: rgba(255,255,255,0.14); transform: translateY(-1px); outline: none; }
     .mp-shirt {
       width: 26px; height: 30px; position: relative;
       display: flex; align-items: center; justify-content: center;
@@ -375,6 +377,12 @@
       background: var(--gold); color: #000; font-size: 0.54rem; font-weight: 800; letter-spacing: 0.02em;
     }
     .team-captain.tc .cap-badge-sm { background: var(--accent2); color: #fff; }
+    /* Captain state (see paintCaptainStates) */
+    .team-captain.cap-pre .cap-badge-sm { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--muted); }
+    .team-captain.cap-live .cap-badge-sm { animation: capLivePulse 1.4s ease-out infinite; }
+    .team-captain.cap-done .cap-badge-sm { background: #16a34a; color: #fff; }
+    .team-captain.cap-dnp .cap-badge-sm { background: #f59e0b; color: #fff; }
+    @keyframes capLivePulse { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,0.75); } 100% { box-shadow: 0 0 0 6px rgba(22,163,74,0); } }
     .team-captain .cap-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     .qualified-pill {
       font-size: 0.62rem;
@@ -2837,11 +2845,21 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
           if (pick.is_captain || pick.is_vice_captain)
             shirt.appendChild(el('span', { className: 'mp-armband' + (pick.is_captain ? '' : ' vice') }, pick.is_captain ? 'C' : 'V'));
           const pts = liveMap[pick.element] != null ? String(liveMap[pick.element]) : '—';
-          col.appendChild(el('div', { className: 'mp-player' },
+          // Same player breakdown as the league view / cup final. Pass no live
+          // snapshot so the modal pulls fresh points, and the newest fixtures we have.
+          const openPlayer = () => openPlayerModal(pick.element, gw, null, playerMap, teamMap,
+            (_gwFixtures && _gwFixtures.length && _gwFixtures[0].event === gw) ? _gwFixtures : fixtures);
+          const playerEl = el('div', { className: 'mp-player', role: 'button', tabindex: '0',
+              title: `${pm?.web_name || 'Player'}: points breakdown`, onClick: openPlayer },
             shirt,
-            el('div', { className: 'mp-pts' }, pts),
+            // data-live-* lets the cup's 60s live poll update these in place
+            el('div', { className: 'mp-pts', 'data-live-player': String(pick.element), 'data-live-gw': String(gw) }, pts),
             el('div', { className: 'mp-name' }, pm?.web_name || String(pick.element))
-          ));
+          );
+          playerEl.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlayer(); }
+          });
+          col.appendChild(playerEl);
         });
         half.appendChild(col);
       });
@@ -2853,16 +2871,16 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
     const pitchBg = el('div', { className: 'match-pitch-bg' },
       el('div', { className: 'mp-head' },
         el('div', { className: 'mp-head-team' }, el('span', { className: 'mp-head-name' }, nameA),
-          live ? el('span', { className: 'mp-head-score' }, String(cupScore(picksA))) : null),
+          live ? el('span', { className: 'mp-head-score', 'data-cup-entry': String(entryIdA), 'data-cup-gw': String(gw) }, String(cupScore(picksA))) : null),
         el('div', { className: 'mp-head-team away' },
-          live ? el('span', { className: 'mp-head-score' }, String(cupScore(picksB))) : null,
+          live ? el('span', { className: 'mp-head-score', 'data-cup-entry': String(entryIdB), 'data-cup-gw': String(gw) }, String(cupScore(picksB))) : null,
           el('span', { className: 'mp-head-name' }, nameB))
       ),
       el('div', { className: 'mp-field' },
         buildLandscapeHalf(picksA, false),
         buildLandscapeHalf(picksB, true)
       ),
-      el('div', { className: 'mp-key' }, 'Starting XI · C captain · V vice-captain (tiebreakers)')
+      el('div', { className: 'mp-key' }, 'Tap a player for their points breakdown · C captain · V vice-captain (tiebreakers)')
     );
 
     container.innerHTML = '';
@@ -3757,6 +3775,7 @@ async function liveFetchRound(gw, fresh = false) {
   updateLastPolled();
   refreshOpenPitchViews();
   refreshLeagueScores();
+  paintCaptainStates(gw).catch(() => {});
   pulseFreshness();
   renderFreshness();
   return changed;
@@ -4105,13 +4124,64 @@ async function populateLeagueCaptains(gw) {
       const cap = picks.picks.find(p => p.is_captain);
       if (!cap) return;
       const isTC = picks.active_chip === '3xc';
-      capEl.className = 'team-captain' + (isTC ? ' tc' : '');
+      capEl.dataset.capId = String(cap.element);
+      capEl.dataset.capGw = String(gw);
+      capEl.dataset.tc = isTC ? '1' : '';
       capEl.innerHTML = '';
-      capEl.appendChild(el('span', { className: 'cap-badge-sm', title: isTC ? 'Triple Captain' : 'Captain' }, isTC ? 'TC' : 'C'));
+      capEl.appendChild(el('span', { className: 'cap-badge-sm' }));
       capEl.appendChild(el('span', { className: 'cap-name' }, nameById[cap.element] || ''));
       capEl.style.display = '';
     } catch (e) { /* picks not available (e.g. pre-deadline) — leave blank */ }
   }));
+  await paintCaptainStates(gw);
+}
+
+// Captain badge state for the shown GW:
+//   pre  — outline "C": not kicked off yet
+//   live — pulsing "C": his match is on now (or one of two in a double GW still to come)
+//   done — green tick: played, all his fixtures finished
+//   dnp  — amber "V": fixtures finished but 0 minutes, so the armband passes to the vice
+// Re-run on every live poll so the badges move through the day.
+async function paintCaptainStates(gw) {
+  const capEls = [...document.querySelectorAll('.league-table .team-captain[data-cap-id]')]
+    .filter(e => Number(e.dataset.capGw) === gw);
+  if (!capEls.length) return;
+  const bs = await getBootstrap().catch(() => null);
+  if (!bs) return;
+  const isLive = _liveGW === gw && _liveData;
+  const [fixtures, live] = await Promise.all([
+    (_gwFixtures && _gwFixtures.length && _gwFixtures[0].event === gw) ? _gwFixtures
+      // live GW: fresh fixtures; any other GW: the cached copy (and leave the shared _gwFixtures alone)
+      : (gw === _liveGW ? getGWFixtures(gw) : fetchFPL(`fixtures/?event=${gw}`)).catch(() => null),
+    isLive ? _liveData : getLive(gw).catch(() => null),
+  ]);
+  const teamOf = {}, nameOf = {};
+  bs.elements.forEach(p => { teamOf[p.id] = p.team; nameOf[p.id] = p.web_name; });
+  const minutes = {};
+  (live?.elements || []).forEach(e => { minutes[e.id] = e.stats?.minutes || 0; });
+  capEls.forEach(capEl => {
+    const pid = Number(capEl.dataset.capId), isTC = !!capEl.dataset.tc;
+    const mine = (fixtures || []).filter(f => f.team_h === teamOf[pid] || f.team_a === teamOf[pid]);
+    const done = f => f.finished || f.finished_provisional;
+    let state;
+    if (!fixtures) state = 'pre';
+    else if (!mine.length) state = 'dnp';                       // blank gameweek
+    else if (mine.every(done)) state = minutes[pid] > 0 ? 'done' : 'dnp';
+    else if (mine.some(f => f.started)) state = 'live';
+    else state = 'pre';
+    const label = isTC ? 'Triple Captain' : 'Captain';
+    const titles = {
+      pre:  `${label} hasn't played yet`,
+      live: `${label} is playing now`,
+      done: `${label} has played`,
+      dnp:  `${label} didn't play: the vice-captain takes the armband`,
+    };
+    capEl.className = `team-captain cap-${state}` + (isTC ? ' tc' : '');
+    const badge = capEl.querySelector('.cap-badge-sm');
+    badge.textContent = state === 'done' ? (isTC ? 'TC ✓' : '✓') : state === 'dnp' ? 'V' : (isTC ? 'TC' : 'C');
+    badge.title = titles[state];
+    capEl.title = `${nameOf[pid] || ''}: ${titles[state].toLowerCase()}`;
+  });
 }
 
 // Cumulative total BEFORE a gameweek, taken from the manager's history. This is
