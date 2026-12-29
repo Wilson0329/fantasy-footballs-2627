@@ -60,6 +60,25 @@ FINAL_GW       = 38                    # single-match final
 GROUP1_ADVANCE = 4                     # top 4 of each group of six advance
 GROUP2_ADVANCE = 2                     # top 2 of each group of four reach the semis
 
+# The commissioner's announced seeding (CUPDATE after GW15), locked for the whole
+# cup. Entry IDs in seed order: 1–6 = Group A, 7–12 = Group B. Never re-derive this
+# from the table: Adam and George finished GW15 level on 759, and re-sorting each run
+# let the tie flip with the live league order, swapping their seeds and fixtures.
+OFFICIAL_SEEDING = [
+    5171746,  # A1 Sam      Soucek Sadness
+    8444994,  # A2 Charles  Silverware Foxes
+    1552043,  # A3 Joe      Respect The CV
+    7067293,  # A4 Ed       Kayode Ugly
+    5291090,  # A5 Jason    Change Name
+    3523822,  # A6 Alex     Pain in Dias
+    6415977,  # B1 Adam     Call the Tzolis
+    1442119,  # B2 George   GVG XI
+    5194548,  # B3 Arun     Habibi Jeebies
+    6815970,  # B4 Dom      Tonali-tarian
+    153220,   # B5 Ant      Zabelta's Legacy
+    3285103,  # B6 Dave     Super Park Rateta FC
+]
+
 # Stage-1 fixtures are drawn by the commissioner and announced one round at a time
 # ("CUPDATE" posts), so only announced rounds are listed here. Pairs are positions
 # within the group (1 = best-placed after GW15). A round that isn't listed shows as
@@ -200,7 +219,17 @@ def build_seeding_standings():
         pts = get_seeding_points(team["entry_id"])
         standings.append({**team, "seeding_points": pts})
         print(f"  {team['name']}: {pts} pts")
-    standings.sort(key=lambda t: t["seeding_points"], reverse=True)
+    ids = {t["entry_id"] for t in standings}
+    if set(OFFICIAL_SEEDING) == ids:
+        order = {eid: i for i, eid in enumerate(OFFICIAL_SEEDING)}
+        standings.sort(key=lambda t: order[t["entry_id"]])
+    else:
+        # Only reachable if the league's teams change. Fall back to a stable order
+        # (points, then entry ID) so a tie can never flip between runs.
+        print(f"WARNING: OFFICIAL_SEEDING doesn't match the league's teams "
+              f"(missing {sorted(ids - set(OFFICIAL_SEEDING))}, "
+              f"extra {sorted(set(OFFICIAL_SEEDING) - ids)}); using points order.")
+        standings.sort(key=lambda t: (-t["seeding_points"], t["entry_id"]))
     return standings
 
 
