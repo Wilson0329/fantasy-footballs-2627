@@ -385,6 +385,9 @@
     .team-captain.cap-vice.cap-pre .cap-badge-sm { background: transparent; color: #d97706; box-shadow: inset 0 0 0 1.5px #f59e0b; }
     .team-captain.cap-vice.cap-done .cap-badge-sm { background: #16a34a; color: #fff; }
     .team-captain.cap-none .cap-badge-sm { background: var(--border); color: var(--muted); }
+    .team-captain.cap-vice, .team-captain.cap-none { flex-wrap: wrap; row-gap: 0.15rem; }
+    .team-captain .cap-out { text-decoration: line-through; opacity: 0.7; white-space: nowrap; }
+    .team-captain .cap-vice-group { display: inline-flex; align-items: center; gap: 0.3rem; min-width: 0; max-width: 100%; }
     @keyframes capLivePulse { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,0.75); } 100% { box-shadow: 0 0 0 6px rgba(22,163,74,0); } }
     .team-captain .cap-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     .qualified-pill {
@@ -4191,7 +4194,7 @@ async function paintCaptainStates(gw) {
       // and track *their* match instead.
       const viceState = vid ? stateOf(vid) : 'dnp';
       const capName = nameOf[pid] || 'Captain';
-      name = vid ? nameOf[vid] : capName;
+      name = vid ? nameOf[vid] : '';
       if (viceState === 'dnp') {
         cls = 'cap-none'; text = '–';
         title = `Neither ${capName} nor the vice-captain played: no captain points`;
@@ -4203,9 +4206,18 @@ async function paintCaptainStates(gw) {
       }
     }
     capEl.className = `team-captain ${cls}` + (isTC ? ' tc' : '');
-    capEl.querySelector('.cap-badge-sm').textContent = text;
-    capEl.querySelector('.cap-badge-sm').title = title;
-    capEl.querySelector('.cap-name').textContent = name || '';
+    capEl.innerHTML = '';
+    // Captain didn't play: keep him visible, struck through, ahead of the vice.
+    // On narrow screens the vice (badge + name) wraps to its own line rather than truncating.
+    const badgeEl = el('span', { className: 'cap-badge-sm', title }, text);
+    const nameEl = el('span', { className: 'cap-name' + (cls === 'cap-none' ? ' cap-out' : '') }, name || '');
+    if (capState === 'dnp') {
+      capEl.appendChild(el('span', { className: 'cap-out' }, nameOf[pid] || 'Captain'));
+      capEl.appendChild(el('span', { className: 'cap-vice-group' }, badgeEl, nameEl));
+    } else {
+      capEl.appendChild(badgeEl);
+      capEl.appendChild(nameEl);
+    }
     capEl.title = title;
   });
 }
