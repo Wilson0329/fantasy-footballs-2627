@@ -216,60 +216,88 @@
     }
 
     /* ── Squads toggle per match ── */
+    .cup-match { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    .cup-match:last-child { border-bottom: none; }
+    .cup-match .match-row { border-bottom: none; cursor: pointer; }
+    .cup-match:hover, .cup-match.open { background: var(--surface2); }
     .squads-btn {
-      display: flex; align-items: center; gap: 0.3rem;
-      background: none; border: none; font-family: 'Poppins', sans-serif;
-      font-size: 0.68rem; font-weight: 600; color: var(--accent);
-      cursor: pointer; padding: 0.2rem 1rem 0.35rem; opacity: 0.8;
+      display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+      margin: 0 auto 0.6rem; padding: 0.3rem 0.9rem;
+      background: var(--surface); border: 1px solid var(--accent); border-radius: 999px;
+      font-family: 'Poppins', sans-serif; font-size: 0.7rem; font-weight: 600; color: var(--accent);
+      cursor: pointer; transition: background 0.15s, color 0.15s;
     }
-    .squads-btn:hover { opacity: 1; }
-    .match-pitch-wrap {
-      padding: 0.5rem 0.75rem 0.75rem;
-      background: var(--surface2);
-      border-top: 1px solid var(--border);
-    }
+    .squads-btn:hover, .squads-btn.open { background: var(--accent); color: #fff; }
+    .squads-chev { font-size: 0.7rem; transition: transform 0.2s; }
+    .squads-btn.open .squads-chev { transform: rotate(180deg); }
+    .match-pitch-wrap { padding: 0 0.75rem 0.75rem; }
     .match-pitch-bg {
       background:
-        repeating-linear-gradient(180deg,
-          rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 36px,
-          transparent 36px, transparent 72px),
-        linear-gradient(180deg, #1aa35c 0%, #0f8a49 100%);
+        repeating-linear-gradient(90deg,
+          rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 8.33%,
+          transparent 8.33%, transparent 16.66%),
+        linear-gradient(90deg, #1aa35c 0%, #0f8a49 50%, #1aa35c 100%);
       border-radius: 8px;
       border: 1px solid rgba(255,255,255,0.12);
-      padding: 0.35rem 0.5rem;
+      padding: 0.4rem 0.35rem 0.3rem;
       position: relative; overflow: hidden;
     }
-    .match-pitch-team-label {
-      text-align: center; font-size: 0.6rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 1px;
-      color: rgba(255,255,255,0.5); padding: 0.2rem 0;
+    .mp-head { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0 0.2rem 0.35rem; }
+    .mp-head-team { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+    .mp-head-team.away { justify-content: flex-end; }
+    .mp-head-name {
+      font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .match-pitch-row {
-      display: flex; justify-content: center; gap: 0.25rem; margin-bottom: 0.25rem;
+    .mp-head-score {
+      background: rgba(0,0,0,0.25); color: #fff; font-size: 0.7rem; font-weight: 700;
+      padding: 0.05rem 0.35rem; border-radius: 4px;
     }
-    .match-pitch-midline {
-      border-top: 1px solid rgba(255,255,255,0.18); margin: 0.35rem 0.5rem;
+    .mp-field {
+      display: grid; grid-template-columns: 1fr 1fr; position: relative;
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 4px; min-height: 230px;
+    }
+    .mp-field::before {   /* halfway line */
+      content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+      border-left: 1px solid rgba(255,255,255,0.22);
+    }
+    .mp-field::after {    /* centre circle */
+      content: ''; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px;
+      transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,0.22); border-radius: 50%;
+      pointer-events: none;
+    }
+    .mp-half { display: flex; justify-content: space-around; position: relative; z-index: 1; }
+    .mp-col {
+      flex: 1; min-width: 0; display: flex; flex-direction: column;
+      justify-content: space-around; align-items: center; padding: 0.25rem 0;
     }
     .mp-player {
       display: flex; flex-direction: column; align-items: center;
-      width: 48px; gap: 0.1rem;
+      width: 100%; max-width: 56px; gap: 0.05rem; padding: 0.15rem 0;
     }
     .mp-shirt {
-      width: 32px; height: 36px; position: relative;
+      width: 26px; height: 30px; position: relative;
       display: flex; align-items: center; justify-content: center;
     }
-    .mp-kit-img { width: 28px; height: 32px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6)); }
+    .mp-kit-img { width: 24px; height: 28px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6)); }
+    .mp-armband {
+      position: absolute; top: -2px; right: -5px; width: 13px; height: 13px; border-radius: 50%;
+      background: #111; color: #fff; font-size: 0.5rem; font-weight: 700; line-height: 13px; text-align: center;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.7);
+    }
+    .mp-armband.vice { background: #fff; color: #111; box-shadow: 0 0 0 1px rgba(0,0,0,0.4); }
     .mp-pts {
       background: #ffffff; color: var(--purple); box-shadow: 0 1px 2px rgba(0,0,0,0.25);
-      font-size: 0.6rem; font-weight: 700;
-      padding: 0.05rem 0.2rem; border-radius: 3px;
-      min-width: 18px; text-align: center;
+      font-size: 0.58rem; font-weight: 700;
+      padding: 0 0.2rem; border-radius: 3px;
+      min-width: 16px; text-align: center;
     }
     .mp-name {
-      font-size: 0.52rem; font-weight: 600;
+      font-size: 0.5rem; font-weight: 600;
       color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.45); text-align: center;
-      max-width: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
+    .mp-key { text-align: center; font-size: 0.55rem; color: rgba(255,255,255,0.7); padding-top: 0.3rem; }
     .mp-loading { text-align: center; color: var(--muted); font-size: 0.75rem; padding: 1rem 0; }
 
     /* ── Groups ── */
@@ -2771,18 +2799,20 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
     bs.teams.forEach(t => { teamMap[t.id] = t; });
     const liveMap = live ? makeLiveMap(live.elements, buildAddBonusTeams(fixtures)) : {};
 
-    function buildPortraitSide(picks, reversed) {
+    // One half of a landscape pitch: a column per line (GK, DEF, MID, FWD).
+    // The home side reads GK→FWD left-to-right; the away side mirrors it, so both
+    // keepers sit at their own end and the attacks meet in the middle.
+    function buildLandscapeHalf(picks, mirrored) {
       const starters = picks.picks.filter(p => p.position <= 11).sort((a, b) => a.position - b.position);
       const groups = { 1: [], 2: [], 3: [], 4: [] };
       starters.forEach(p => {
         const et = playerMap[p.element]?.element_type || 3;
         groups[et].push(p);
       });
-      const order = reversed ? [4, 3, 2, 1] : [1, 2, 3, 4];
-      const frag = document.createDocumentFragment();
-      order.forEach(et => {
+      const half = el('div', { className: 'mp-half' });
+      (mirrored ? [4, 3, 2, 1] : [1, 2, 3, 4]).forEach(et => {
         if (!groups[et].length) return;
-        const row = el('div', { className: 'match-pitch-row' });
+        const col = el('div', { className: 'mp-col' });
         groups[et].forEach(pick => {
           const pm = playerMap[pick.element];
           const isGK = pm?.element_type === 1;
@@ -2804,24 +2834,36 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
           } else {
             shirt.appendChild(el('div', { className: `kit-img-fallback ${posClass}`, style: 'width:16px;height:18px' }));
           }
+          if (pick.is_captain || pick.is_vice_captain)
+            shirt.appendChild(el('span', { className: 'mp-armband' + (pick.is_captain ? '' : ' vice') }, pick.is_captain ? 'C' : 'V'));
           const pts = liveMap[pick.element] != null ? String(liveMap[pick.element]) : '—';
-          row.appendChild(el('div', { className: 'mp-player' },
+          col.appendChild(el('div', { className: 'mp-player' },
             shirt,
             el('div', { className: 'mp-pts' }, pts),
             el('div', { className: 'mp-name' }, pm?.web_name || String(pick.element))
           ));
         });
-        frag.appendChild(row);
+        half.appendChild(col);
       });
-      return frag;
+      return half;
     }
+    const cupScore = (picks) => picks.picks.filter(p => p.position <= 11)
+      .reduce((t, p) => t + (liveMap[p.element] || 0), 0);
 
-    const pitchBg = el('div', { className: 'match-pitch-bg' });
-    pitchBg.appendChild(el('div', { className: 'match-pitch-team-label' }, nameA));
-    pitchBg.appendChild(buildPortraitSide(picksA, false));
-    pitchBg.appendChild(el('div', { className: 'match-pitch-midline' }));
-    pitchBg.appendChild(buildPortraitSide(picksB, true));
-    pitchBg.appendChild(el('div', { className: 'match-pitch-team-label' }, nameB));
+    const pitchBg = el('div', { className: 'match-pitch-bg' },
+      el('div', { className: 'mp-head' },
+        el('div', { className: 'mp-head-team' }, el('span', { className: 'mp-head-name' }, nameA),
+          live ? el('span', { className: 'mp-head-score' }, String(cupScore(picksA))) : null),
+        el('div', { className: 'mp-head-team away' },
+          live ? el('span', { className: 'mp-head-score' }, String(cupScore(picksB))) : null,
+          el('span', { className: 'mp-head-name' }, nameB))
+      ),
+      el('div', { className: 'mp-field' },
+        buildLandscapeHalf(picksA, false),
+        buildLandscapeHalf(picksB, true)
+      ),
+      el('div', { className: 'mp-key' }, 'Starting XI · C captain · V vice-captain (tiebreakers)')
+    );
 
     container.innerHTML = '';
     container.appendChild(pitchBg);
@@ -2834,12 +2876,18 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
 function makeSquadsToggle(entryIdA, nameA, entryIdB, nameB, gw) {
   const wrap = el('div', { className: 'match-pitch-wrap' });
   wrap.style.display = 'none';
-  const btn = el('button', { className: 'squads-btn' }, '⚽ Squads');
+  const label = el('span', {}, 'View squads');
+  const chev = el('span', { className: 'squads-chev' }, '▾');
+  const btn = el('button', { className: 'squads-btn', type: 'button', 'aria-expanded': 'false' }, label, chev);
   let loaded = false;
-  btn.addEventListener('click', async () => {
+  btn.addEventListener('click', async (ev) => {
+    ev.stopPropagation();
     const opening = wrap.style.display === 'none';
     wrap.style.display = opening ? '' : 'none';
-    btn.textContent = opening ? '▲ Hide squads' : '⚽ Squads';
+    label.textContent = opening ? 'Hide squads' : 'View squads';
+    btn.classList.toggle('open', opening);
+    btn.setAttribute('aria-expanded', String(opening));
+    btn.closest('.cup-match')?.classList.toggle('open', opening);
     if (opening) {
       window.amplitude?.track('Cup Fixture Expanded', { gameweek: gw, team_a: nameA, team_b: nameB });
       if (!loaded) {
@@ -2894,7 +2942,8 @@ function buildFixtures(fixtures, liveGW, managers = {}) {
       const { btn: squadsBtn, wrap: pitchWrap } = makeSquadsToggle(
         h.entry_id, h.name, a.entry_id, a.name, round.gw
       );
-      matchesDiv.appendChild(el('div', { className: 'match-row' },
+      const card = el('div', { className: 'cup-match' });
+      card.appendChild(el('div', { className: 'match-row', onClick: () => squadsBtn.click() },
         el('div', { className: 'match-team home' },
           el('div', { style: `font-weight:${hWon?'700':'500'};color:${hWon?'var(--text)':'var(--muted)'}` }, h.name),
           managers[h.entry_id] ? el('div', { className: 'match-manager' }, managers[h.entry_id]) : null
@@ -2909,9 +2958,10 @@ function buildFixtures(fixtures, liveGW, managers = {}) {
           managers[a.entry_id] ? el('div', { className: 'match-manager' }, managers[a.entry_id]) : null
         )
       ));
-      if (isLiveRound) matchesDiv.appendChild(buildCupLiveStrip(h.entry_id, a.entry_id, round.gw, true));
-      matchesDiv.appendChild(squadsBtn);
-      matchesDiv.appendChild(pitchWrap);
+      if (isLiveRound) card.appendChild(buildCupLiveStrip(h.entry_id, a.entry_id, round.gw, true));
+      card.appendChild(squadsBtn);
+      card.appendChild(pitchWrap);
+      matchesDiv.appendChild(card);
     });
     accordion.appendChild(matchesDiv);
   });
