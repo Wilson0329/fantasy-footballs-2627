@@ -254,7 +254,7 @@
       padding: 0.05rem 0.35rem; border-radius: 4px;
     }
     .mp-field {
-      display: grid; grid-template-columns: 1fr 1fr; position: relative;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: relative;
       border: 1px solid rgba(255,255,255,0.22); border-radius: 4px; min-height: 230px;
     }
     .mp-field::before {   /* halfway line */
@@ -266,7 +266,7 @@
       transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,0.22); border-radius: 50%;
       pointer-events: none;
     }
-    .mp-half { display: flex; justify-content: space-around; position: relative; z-index: 1; }
+    .mp-half { display: flex; justify-content: space-around; position: relative; z-index: 1; min-width: 0; }
     .mp-col {
       flex: 1; min-width: 0; display: flex; flex-direction: column;
       justify-content: space-around; align-items: center; padding: 0.25rem 0;
@@ -1259,7 +1259,8 @@
     .ms-pre img, .ms-pre .kit-img-fallback { opacity: 0.45; }
     .ms-pre .ms-pts {
       background: rgba(255,255,255,0.8); color: #555; font-weight: 600;
-      font-size: 0.55rem; white-space: nowrap; letter-spacing: -0.01em;
+      font-size: 0.55rem; white-space: pre-line; line-height: 1.15; letter-spacing: -0.01em;
+      max-width: 100%;
     }
     .ms-live .ms-pts::before {
       content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
@@ -2812,7 +2813,7 @@ function shortKickoff(iso) {
   const d = new Date(iso);
   const t = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   return d.toDateString() === new Date().toDateString()
-    ? t : `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${t}`;
+    ? t : `${d.toLocaleDateString('en-GB', { weekday: 'short' })}\n${t}`;
 }
 // Call after the points text has been written (first render and every live poll):
 // it only overrides the text for players who haven't kicked off yet.
@@ -2822,7 +2823,7 @@ function applyMatchState(card, ptsEl, teamId, fixtures) {
   card.classList.remove('ms-pre', 'ms-live', 'ms-done');
   card.classList.add('ms-' + ms.state);
   ptsEl.classList.add('ms-pts');
-  if (ms.state === 'pre') { ptsEl.textContent = ms.ko; ptsEl.title = `Kicks off ${ms.ko}`; }
+  if (ms.state === 'pre') { ptsEl.textContent = ms.ko; ptsEl.title = `Kicks off ${ms.ko.replace('\n', ' ')}`; }
   else ptsEl.removeAttribute('title');
 }
 
@@ -2930,7 +2931,7 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
         buildLandscapeHalf(picksA, false),
         buildLandscapeHalf(picksB, true)
       ),
-      el('div', { className: 'mp-key' }, 'Tap a player for their points breakdown · C captain · V vice-captain (tiebreakers)')
+      el('div', { className: 'mp-key' }, 'Tap a player for their points breakdown · C captain · V vice-captain')
     );
 
     container.innerHTML = '';
@@ -4048,20 +4049,10 @@ function fillCupLiveStrip(strip, h, a) {
     return el('div', { className: `cls-side ${align}` },
       el('div', { className: 'cls-count' }, ...(done ? [el('span', { className: 'cls-done' }, 'All played')] : parts)));
   };
-  let mid = null;
-  if (strip.dataset.stripTb) {
-    const level = h.score === a.score;
-    const capLevel = (h.cap ? h.cap.pts : 0) === (a.cap ? a.cap.pts : 0);
-    const useVice = level && capLevel;
-    const x = useVice ? h.vice : h.cap, y = useVice ? a.vice : a.cap;
-    mid = el('div', { className: 'cls-tb' + (level ? ' level' : '') },
-      el('div', { className: 'cls-tb-label' }, level ? (useVice ? 'Level · vice-captains decide' : 'Level · captains decide') : 'If level'),
-      el('div', { className: 'cls-tb-vals' },
-        `${x ? x.name : '—'} ${x ? x.pts : 0}`, el('span', { className: 'cls-tb-sep' }, 'v'), `${y ? y.pts : 0} ${y ? y.name : '—'}`));
-  }
+  // Counts only. (The captain/vice tiebreak line was removed: ties are rare and it
+  // read as "level" at 0-0 before a ball was kicked.)
   strip.innerHTML = '';
   strip.appendChild(side(h, 'home'));
-  if (mid) strip.appendChild(mid);
   strip.appendChild(side(a, 'away'));
 }
 
