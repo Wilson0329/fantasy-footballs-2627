@@ -299,6 +299,14 @@
       color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.45); text-align: center;
       max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
+    .mp-bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem; margin-top: 0.4rem; }
+    .mp-bench-side { background: rgba(0,0,0,0.16); border-radius: 6px; padding: 0.2rem 0.2rem 0.25rem; min-width: 0; }
+    .mp-bench-label {
+      text-align: center; font-size: 0.5rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: rgba(255,255,255,0.6); padding-bottom: 0.1rem;
+    }
+    .mp-bench-row { display: flex; justify-content: space-around; }
+    .mp-bench-row .mp-player { flex: 1; min-width: 0; }
     .mp-key { text-align: center; font-size: 0.55rem; color: rgba(255,255,255,0.7); padding-top: 0.3rem; }
     .mp-loading { text-align: center; color: var(--muted); font-size: 0.75rem; padding: 1rem 0; }
 
@@ -2857,80 +2865,110 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
     bs.teams.forEach(t => { teamMap[t.id] = t; });
     const liveMap = live ? makeLiveMap(live.elements, buildAddBonusTeams(fixtures)) : {};
 
+    const minutesMap = {};
+    ((live && live.elements) || []).forEach(e => { minutesMap[e.id] = (e.stats && e.stats.minutes) || 0; });
+    const subsA = cupAutoSubs(picksA, minutesMap, fixtures, id => playerMap[id]);
+    const subsB = cupAutoSubs(picksB, minutesMap, fixtures, id => playerMap[id]);
+
+    // One player token (pitch or bench). badge: 'in' = AUTO (subbed on), 'out' = DNP (subbed off).
+    function makePlayer(pick, badge) {
+      const pm = playerMap[pick.element];
+      const isGK = pm?.element_type === 1;
+      const posClass = posTypeClass(pm?.element_type || 3);
+      const teamCode = pm && teamMap[pm.team] ? teamMap[pm.team].code : null;
+      const shirt = el('div', { className: 'mp-shirt' });
+      if (teamCode) {
+        const outfieldUrl = `https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_${teamCode}-66.png`;
+        const kitUrl = isGK
+          ? `https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_${teamCode}_gk-66.png`
+          : outfieldUrl;
+        const img = el('img', { className: 'mp-kit-img', alt: '', src: kitUrl });
+        img.onerror = () => {
+          if (isGK && img.src !== outfieldUrl) { img.src = outfieldUrl; return; }
+          img.style.display = 'none';
+          shirt.appendChild(el('div', { className: `kit-img-fallback ${posClass}`, style: 'width:16px;height:18px' }));
+        };
+        shirt.appendChild(img);
+      } else {
+        shirt.appendChild(el('div', { className: `kit-img-fallback ${posClass}`, style: 'width:16px;height:18px' }));
+      }
+      if (pick.is_captain || pick.is_vice_captain)
+        shirt.appendChild(el('span', { className: 'mp-armband' + (pick.is_captain ? '' : ' vice') }, pick.is_captain ? 'C' : 'V'));
+      if (badge === 'out') shirt.appendChild(el('span', { className: 'autosub-badge out' }, 'DNP'));
+      else if (badge === 'in') shirt.appendChild(el('span', { className: 'autosub-badge in' }, 'AUTO'));
+      const pts = liveMap[pick.element] != null ? String(liveMap[pick.element]) : '—';
+      // Same player breakdown as the league view / cup final. Pass no live
+      // snapshot so the modal pulls fresh points, and the newest fixtures we have.
+      const openPlayer = () => openPlayerModal(pick.element, gw, null, playerMap, teamMap,
+        (_gwFixtures && _gwFixtures.length && _gwFixtures[0].event === gw) ? _gwFixtures : fixtures);
+      // data-live-* lets the cup's 60s live poll update these in place
+      const ptsEl = el('div', { className: 'mp-pts', 'data-live-player': String(pick.element), 'data-live-gw': String(gw) }, pts);
+      const playerEl = el('div', { className: 'mp-player', role: 'button', tabindex: '0',
+          title: `${pm?.web_name || 'Player'}: points breakdown`, onClick: openPlayer },
+        shirt,
+        ptsEl,
+        el('div', { className: 'mp-name' }, pm?.web_name || String(pick.element))
+      );
+      if (pm) applyMatchState(playerEl, ptsEl, pm.team, fixtures);
+      playerEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlayer(); }
+      });
+      return playerEl;
+    }
+
     // One half of a landscape pitch: a column per line (GK, DEF, MID, FWD).
     // The home side reads GK→FWD left-to-right; the away side mirrors it, so both
-    // keepers sit at their own end and the attacks meet in the middle.
-    function buildLandscapeHalf(picks, mirrored) {
+    // keepers sit at their own end and the attacks meet in the middle. A player
+    // auto-subbed on takes the place of the starter, in his own position's column
+    // (so the formation adapts), as on the league pitch.
+    function buildLandscapeHalf(picks, subs, mirrored) {
       const starters = picks.picks.filter(p => p.position <= 11).sort((a, b) => a.position - b.position);
       const groups = { 1: [], 2: [], 3: [], 4: [] };
       starters.forEach(p => {
-        const et = playerMap[p.element]?.element_type || 3;
-        groups[et].push(p);
+        const inId = subs.get(p.element);
+        const pick = inId ? (picks.picks.find(b => b.element === inId) || p) : p;
+        const et = playerMap[pick.element]?.element_type || 3;
+        groups[et].push({ pick, badge: inId ? 'in' : null });
       });
       const half = el('div', { className: 'mp-half' });
       (mirrored ? [4, 3, 2, 1] : [1, 2, 3, 4]).forEach(et => {
         if (!groups[et].length) return;
         const col = el('div', { className: 'mp-col' });
-        groups[et].forEach(pick => {
-          const pm = playerMap[pick.element];
-          const isGK = pm?.element_type === 1;
-          const posClass = posTypeClass(pm?.element_type || 3);
-          const teamCode = pm && teamMap[pm.team] ? teamMap[pm.team].code : null;
-          const shirt = el('div', { className: 'mp-shirt' });
-          if (teamCode) {
-            const outfieldUrl = `https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_${teamCode}-66.png`;
-            const kitUrl = isGK
-              ? `https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_${teamCode}_gk-66.png`
-              : outfieldUrl;
-            const img = el('img', { className: 'mp-kit-img', alt: '', src: kitUrl });
-            img.onerror = () => {
-              if (isGK && img.src !== outfieldUrl) { img.src = outfieldUrl; return; }
-              img.style.display = 'none';
-              shirt.appendChild(el('div', { className: `kit-img-fallback ${posClass}`, style: 'width:16px;height:18px' }));
-            };
-            shirt.appendChild(img);
-          } else {
-            shirt.appendChild(el('div', { className: `kit-img-fallback ${posClass}`, style: 'width:16px;height:18px' }));
-          }
-          if (pick.is_captain || pick.is_vice_captain)
-            shirt.appendChild(el('span', { className: 'mp-armband' + (pick.is_captain ? '' : ' vice') }, pick.is_captain ? 'C' : 'V'));
-          const pts = liveMap[pick.element] != null ? String(liveMap[pick.element]) : '—';
-          // Same player breakdown as the league view / cup final. Pass no live
-          // snapshot so the modal pulls fresh points, and the newest fixtures we have.
-          const openPlayer = () => openPlayerModal(pick.element, gw, null, playerMap, teamMap,
-            (_gwFixtures && _gwFixtures.length && _gwFixtures[0].event === gw) ? _gwFixtures : fixtures);
-          // data-live-* lets the cup's 60s live poll update these in place
-          const ptsEl = el('div', { className: 'mp-pts', 'data-live-player': String(pick.element), 'data-live-gw': String(gw) }, pts);
-          const playerEl = el('div', { className: 'mp-player', role: 'button', tabindex: '0',
-              title: `${pm?.web_name || 'Player'}: points breakdown`, onClick: openPlayer },
-            shirt,
-            ptsEl,
-            el('div', { className: 'mp-name' }, pm?.web_name || String(pick.element))
-          );
-          if (pm) applyMatchState(playerEl, ptsEl, pm.team, fixtures);
-          playerEl.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlayer(); }
-          });
-          col.appendChild(playerEl);
-        });
+        groups[et].forEach(({ pick, badge }) => col.appendChild(makePlayer(pick, badge)));
         half.appendChild(col);
       });
       return half;
     }
-    const cupScore = (picks) => picks.picks.filter(p => p.position <= 11)
+    // Bench in bench order; a bench player who came on is replaced here by the
+    // starter he replaced (marked DNP), as on the league pitch.
+    function buildBench(picks, subs) {
+      const reverse = new Map([...subs].map(([out, inn]) => [inn, out]));
+      const row = el('div', { className: 'mp-bench-row' });
+      picks.picks.filter(p => p.position > 11).sort((a, b) => a.position - b.position).forEach(p => {
+        const outId = reverse.get(p.element);
+        const shown = outId ? (picks.picks.find(s => s.element === outId) || p) : p;
+        row.appendChild(makePlayer(shown, outId ? 'out' : null));
+      });
+      return row;
+    }
+    const cupScore = (picks, subs) => picks.picks.filter(p => cupInXI(p, subs))
       .reduce((t, p) => t + (liveMap[p.element] || 0), 0);
 
     const pitchBg = el('div', { className: 'match-pitch-bg' },
       el('div', { className: 'mp-head' },
         el('div', { className: 'mp-head-team' }, el('span', { className: 'mp-head-name' }, nameA),
-          live ? el('span', { className: 'mp-head-score', 'data-cup-entry': String(entryIdA), 'data-cup-gw': String(gw) }, String(cupScore(picksA))) : null),
+          live ? el('span', { className: 'mp-head-score', 'data-cup-entry': String(entryIdA), 'data-cup-gw': String(gw) }, String(cupScore(picksA, subsA))) : null),
         el('div', { className: 'mp-head-team away' },
-          live ? el('span', { className: 'mp-head-score', 'data-cup-entry': String(entryIdB), 'data-cup-gw': String(gw) }, String(cupScore(picksB))) : null,
+          live ? el('span', { className: 'mp-head-score', 'data-cup-entry': String(entryIdB), 'data-cup-gw': String(gw) }, String(cupScore(picksB, subsB))) : null,
           el('span', { className: 'mp-head-name' }, nameB))
       ),
       el('div', { className: 'mp-field' },
-        buildLandscapeHalf(picksA, false),
-        buildLandscapeHalf(picksB, true)
+        buildLandscapeHalf(picksA, subsA, false),
+        buildLandscapeHalf(picksB, subsB, true)
+      ),
+      el('div', { className: 'mp-bench' },
+        el('div', { className: 'mp-bench-side' }, el('div', { className: 'mp-bench-label' }, 'Bench'), buildBench(picksA, subsA)),
+        el('div', { className: 'mp-bench-side' }, el('div', { className: 'mp-bench-label' }, 'Bench'), buildBench(picksB, subsB))
       ),
       el('div', { className: 'mp-key' }, 'Tap a player for their points breakdown · C captain · V vice-captain')
     );
@@ -2944,8 +2982,11 @@ async function buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, container) 
 }
 
 function makeSquadsToggle(entryIdA, nameA, entryIdB, nameB, gw) {
-  const wrap = el('div', { className: 'match-pitch-wrap' });
+  const wrap = el('div', { className: 'match-pitch-wrap', 'data-pitch-gw': String(gw) });
   wrap.style.display = 'none';
+  // Lets the cup live poll redraw an open pitch, so projected auto-subs appear
+  // as soon as a starter's match ends on 0 minutes.
+  wrap._rebuild = () => buildMatchPitch(entryIdA, nameA, entryIdB, nameB, gw, wrap);
   const label = el('span', {}, 'View squads');
   const chev = el('span', { className: 'squads-chev' }, '▾');
   const btn = el('button', { className: 'squads-btn', type: 'button', 'aria-expanded': 'false' }, label, chev);
@@ -3931,13 +3972,32 @@ let _cupLiveGW = null;
 
 // Live cup details for one manager: cup score (starting XI, no captain bonus),
 // captain/vice raw points for the tiebreak, and who's still to play.
+// Projected FPL auto-subs for a cup side — the same rules (and function) as the
+// league view. Bench Boost is nullified in the cup: only the XI counts and FPL
+// makes no subs, so none are projected. The nightly build then uses FPL's actual
+// subs (pick multipliers), so live and final agree.
+// Returns Map<starterOut, benchIn>.
+function cupAutoSubs(picks, minutesMap, fixtures, meta) {
+  if (!picks || picks.active_chip === 'bboost' || !Array.isArray(fixtures)) return new Map();
+  const finishedTeams = new Set();
+  fixtures.forEach(f => { if (f.finished || f.finished_provisional) { finishedTeams.add(f.team_h); finishedTeams.add(f.team_a); } });
+  const starters = picks.picks.filter(p => p.position <= 11).sort((a, b) => a.position - b.position);
+  const bench = picks.picks.filter(p => p.position > 11).sort((a, b) => a.position - b.position);
+  return computeAutoSubMap(starters, bench, minutesMap || {}, finishedTeams, meta);
+}
+// Is this pick in the side's effective XI (starter not subbed off, or bench player subbed on)?
+function cupInXI(p, subs) {
+  return p.position <= 11 ? !subs.has(p.element) : [...subs.values()].includes(p.element);
+}
+
 async function cupLiveDetails(entryId, gw, liveMap, status) {
   const picks = await getPicks(entryId, gw);
   const nameOf = (id) => (status.playerName[id] || String(id));
   const d = { score: 0, cap: null, vice: null, playing: [], toStart: [] };
+  const subs = cupAutoSubs(picks, status.minutes, status.fixtures, id => status.meta[id]);
   picks.picks.forEach(p => {
     const pts = liveMap[p.element] || 0;
-    if (p.position <= 11) {
+    if (cupInXI(p, subs)) {
       d.score += pts;
       const fx = status.teamFixtures[status.playerTeam[p.element]] || [];
       // Same rule as the league table: "playing" = match in progress right now.
@@ -3950,13 +4010,14 @@ async function cupLiveDetails(entryId, gw, liveMap, status) {
   return d;
 }
 
-function cupFixtureStatus(bs, fixtures) {
-  const playerTeam = {}, playerName = {}, teamFixtures = {};
-  (bs.elements || []).forEach(e => { playerTeam[e.id] = e.team; playerName[e.id] = e.web_name; });
+function cupFixtureStatus(bs, fixtures, live) {
+  const playerTeam = {}, playerName = {}, teamFixtures = {}, meta = {}, minutes = {};
+  (bs.elements || []).forEach(e => { playerTeam[e.id] = e.team; playerName[e.id] = e.web_name; meta[e.id] = e; });
   (fixtures || []).forEach(f => [f.team_h, f.team_a].forEach(tid => {
     (teamFixtures[tid] = teamFixtures[tid] || []).push(f);
   }));
-  return { playerTeam, playerName, teamFixtures };
+  ((live && live.elements) || []).forEach(e => { minutes[e.id] = (e.stats && e.stats.minutes) || 0; });
+  return { playerTeam, playerName, teamFixtures, meta, minutes, fixtures };
 }
 
 // Cup tiebreak order for one match: score, then captain points, then vice points.
@@ -4072,7 +4133,7 @@ async function refreshCupLiveScores() {
 
   // Calculate cup scores (plus players left and captains) in parallel
   const bs = _bootstrap || await getBootstrap();
-  const status = cupFixtureStatus(bs, fixtures);
+  const status = cupFixtureStatus(bs, fixtures, live);
   const scores = {}, details = {};
   await Promise.all([...entryIds].map(async id => {
     try {
@@ -4106,6 +4167,11 @@ async function refreshCupLiveScores() {
       el.classList.add('score-live');
     }
   });
+
+  // Redraw open match pitches (fresh points + any new auto-subs)
+  await Promise.all([...document.querySelectorAll(`.match-pitch-wrap[data-pitch-gw="${gw}"]`)]
+    .filter(w => w.style.display !== 'none' && w._rebuild && w.querySelector('.match-pitch-bg'))
+    .map(w => w._rebuild().catch(() => {})));
 
   // Update individual player score elements in the final pitch view
   document.querySelectorAll(`[data-live-player][data-live-gw="${gw}"]`).forEach(el => {
