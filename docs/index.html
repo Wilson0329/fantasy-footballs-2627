@@ -3966,27 +3966,27 @@ function cupMatchResult(h, a) {
     || 'draw';
 }
 
-// Group order: cup points; level teams by head-to-head; a 3+ way tie by wins
-// among them (a loop leaves them equal), then total points scored.
+// Group order: cup points, then ties settled head-to-head — a mini-table of H2H
+// wins among just the level teams, re-applied to any still level (so a 2-2-1-1
+// four-way split is decided by the teams' own matches). When H2H can't separate
+// them (a loop, or a drawn match), total points scored decides.
 // Mirrors build_standings() in build_cup_data.py.
 function sortCupStandings(records, h2h) {
   const beat = (a, b) => h2h[a] && h2h[a][b] === 'win';
+  const resolve = (tied) => {
+    if (tied.length <= 1) return tied.slice();
+    const ids = tied.map(r => r.entry_id);
+    const wins = new Map(tied.map(r => [r.entry_id, ids.filter(x => x !== r.entry_id && beat(r.entry_id, x)).length]));
+    const levels = [...new Set(wins.values())].sort((a, b) => b - a);
+    if (levels.length === 1) return tied.slice().sort((x, y) => y.points_for - x.points_for);
+    return levels.flatMap(w => resolve(tied.filter(r => wins.get(r.entry_id) === w)));
+  };
   records.sort((a, b) => b.cup_points - a.cup_points || b.points_for - a.points_for);
   const out = [];
   for (let i = 0; i < records.length;) {
     let j = i;
     while (j < records.length && records[j].cup_points === records[i].cup_points) j++;
-    const tied = records.slice(i, j);
-    if (tied.length === 2) {
-      const [a, b] = tied;
-      if (beat(a.entry_id, b.entry_id)) out.push(a, b);
-      else if (beat(b.entry_id, a.entry_id)) out.push(b, a);
-      else out.push(...tied.sort((x, y) => y.points_for - x.points_for));
-    } else if (tied.length > 2) {
-      const ids = tied.map(r => r.entry_id);
-      const wins = r => ids.filter(x => x !== r.entry_id && beat(r.entry_id, x)).length;
-      out.push(...tied.sort((x, y) => wins(y) - wins(x) || y.points_for - x.points_for));
-    } else out.push(...tied);
+    out.push(...resolve(records.slice(i, j)));
     i = j;
   }
   return out;

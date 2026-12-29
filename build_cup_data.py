@@ -367,38 +367,38 @@ def build_group(group_label, group_teams, bootstrap, rounds=None, gws=GROUP_GWS,
 
 
 def build_standings(records, h2h):
-    def h2h_wins(a_id, others_ids):
-        return sum(1 for b_id in others_ids if h2h[a_id].get(b_id) == "win")
+    """Group order: cup points, then ties settled head-to-head.
+
+    Teams level on cup points are ranked on results between just those teams
+    (a mini-table of H2H wins). Any that are still level go back through the
+    same step among themselves, so e.g. in a four-way tie that splits 2-2-1-1,
+    the two teams on 2 are decided by their own match. When H2H can't separate
+    them — a loop where everyone beat someone, or a drawn match — total points
+    scored in the group decides. Mirrored by sortCupStandings() in index.html.
+    """
+    def resolve(tied):
+        if len(tied) <= 1:
+            return list(tied)
+        ids = [r["entry_id"] for r in tied]
+        wins = {r["entry_id"]: sum(1 for o in ids if o != r["entry_id"] and h2h[r["entry_id"]].get(o) == "win")
+                for r in tied}
+        levels = sorted(set(wins.values()), reverse=True)
+        if len(levels) == 1:   # H2H can't separate them (loop / draws): total points scored
+            return sorted(tied, key=lambda r: -r["points_for"])
+        out = []
+        for w in levels:
+            out.extend(resolve([r for r in tied if wins[r["entry_id"]] == w]))
+        return out
 
     records.sort(key=lambda r: (-r["cup_points"], -r["points_for"]))
-
     result = []
     i = 0
     while i < len(records):
         j = i
         while j < len(records) and records[j]["cup_points"] == records[i]["cup_points"]:
             j += 1
-        tied = records[i:j]
-
-        if len(tied) == 1:
-            result.extend(tied)
-        elif len(tied) == 2:
-            a, b = tied[0], tied[1]
-            a_id, b_id = a["entry_id"], b["entry_id"]
-            if h2h[a_id].get(b_id) == "win":
-                result.extend([a, b])
-            elif h2h[b_id].get(a_id) == "win":
-                result.extend([b, a])
-            else:
-                result.extend(sorted(tied, key=lambda r: -r["points_for"]))
-        else:
-            tied_ids = [r["entry_id"] for r in tied]
-            result.extend(sorted(tied, key=lambda r: (
-                -h2h_wins(r["entry_id"], [x for x in tied_ids if x != r["entry_id"]]),
-                -r["points_for"]
-            )))
+        result.extend(resolve(records[i:j]))
         i = j
-
     return result
 
 
