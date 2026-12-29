@@ -381,7 +381,10 @@
     .team-captain.cap-pre .cap-badge-sm { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--muted); }
     .team-captain.cap-live .cap-badge-sm { animation: capLivePulse 1.4s ease-out infinite; }
     .team-captain.cap-done .cap-badge-sm { background: #16a34a; color: #fff; }
-    .team-captain.cap-dnp .cap-badge-sm { background: #f59e0b; color: #fff; }
+    .team-captain.cap-vice .cap-badge-sm { background: #f59e0b; color: #fff; }
+    .team-captain.cap-vice.cap-pre .cap-badge-sm { background: transparent; color: #d97706; box-shadow: inset 0 0 0 1.5px #f59e0b; }
+    .team-captain.cap-vice.cap-done .cap-badge-sm { background: #16a34a; color: #fff; }
+    .team-captain.cap-none .cap-badge-sm { background: var(--border); color: var(--muted); }
     @keyframes capLivePulse { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,0.75); } 100% { box-shadow: 0 0 0 6px rgba(22,163,74,0); } }
     .team-captain .cap-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     .qualified-pill {
@@ -4125,6 +4128,8 @@ async function populateLeagueCaptains(gw) {
       if (!cap) return;
       const isTC = picks.active_chip === '3xc';
       capEl.dataset.capId = String(cap.element);
+      const vice = picks.picks.find(p => p.is_vice_captain);
+      capEl.dataset.viceId = vice ? String(vice.element) : '';
       capEl.dataset.capGw = String(gw);
       capEl.dataset.tc = isTC ? '1' : '';
       capEl.innerHTML = '';
@@ -4140,7 +4145,9 @@ async function populateLeagueCaptains(gw) {
 //   pre  — outline "C": not kicked off yet
 //   live — pulsing "C": his match is on now (or one of two in a double GW still to come)
 //   done — green tick: played, all his fixtures finished
-//   dnp  — amber "V": fixtures finished but 0 minutes, so the armband passes to the vice
+//   captain got 0 minutes → the armband passes to the vice: the line shows the vice's
+//   name with a V badge tracking their match (outline / pulsing / "V ✓"), or "–" if
+//   neither played
 // Re-run on every live poll so the badges move through the day.
 async function paintCaptainStates(gw) {
   const capEls = [...document.querySelectorAll('.league-table .team-captain[data-cap-id]')]
@@ -4159,28 +4166,47 @@ async function paintCaptainStates(gw) {
   bs.elements.forEach(p => { teamOf[p.id] = p.team; nameOf[p.id] = p.web_name; });
   const minutes = {};
   (live?.elements || []).forEach(e => { minutes[e.id] = e.stats?.minutes || 0; });
+  const done = f => f.finished || f.finished_provisional;
+  const stateOf = (pid) => {
+    const mine = (fixtures || []).filter(f => f.team_h === teamOf[pid] || f.team_a === teamOf[pid]);
+    if (!fixtures) return 'pre';
+    if (!mine.length) return 'dnp';                             // blank gameweek
+    if (mine.every(done)) return minutes[pid] > 0 ? 'done' : 'dnp';
+    if (mine.some(f => f.started)) return 'live';
+    return 'pre';
+  };
   capEls.forEach(capEl => {
     const pid = Number(capEl.dataset.capId), isTC = !!capEl.dataset.tc;
-    const mine = (fixtures || []).filter(f => f.team_h === teamOf[pid] || f.team_a === teamOf[pid]);
-    const done = f => f.finished || f.finished_provisional;
-    let state;
-    if (!fixtures) state = 'pre';
-    else if (!mine.length) state = 'dnp';                       // blank gameweek
-    else if (mine.every(done)) state = minutes[pid] > 0 ? 'done' : 'dnp';
-    else if (mine.some(f => f.started)) state = 'live';
-    else state = 'pre';
+    const vid = Number(capEl.dataset.viceId) || null;
+    const capState = stateOf(pid);
     const label = isTC ? 'Triple Captain' : 'Captain';
-    const titles = {
-      pre:  `${label} hasn't played yet`,
-      live: `${label} is playing now`,
-      done: `${label} has played`,
-      dnp:  `${label} didn't play: the vice-captain takes the armband`,
-    };
-    capEl.className = `team-captain cap-${state}` + (isTC ? ' tc' : '');
-    const badge = capEl.querySelector('.cap-badge-sm');
-    badge.textContent = state === 'done' ? (isTC ? 'TC ✓' : '✓') : state === 'dnp' ? 'V' : (isTC ? 'TC' : 'C');
-    badge.title = titles[state];
-    capEl.title = `${nameOf[pid] || ''}: ${titles[state].toLowerCase()}`;
+    let cls, text, name, title;
+    if (capState !== 'dnp') {
+      cls = `cap-${capState}`;
+      text = capState === 'done' ? (isTC ? 'TC ✓' : '✓') : (isTC ? 'TC' : 'C');
+      name = nameOf[pid];
+      title = { pre: `${label} hasn't played yet`, live: `${label} is playing now`, done: `${label} has played` }[capState];
+    } else {
+      // Captain got 0 minutes: FPL passes the armband to the vice, so show the vice
+      // and track *their* match instead.
+      const viceState = vid ? stateOf(vid) : 'dnp';
+      const capName = nameOf[pid] || 'Captain';
+      name = vid ? nameOf[vid] : capName;
+      if (viceState === 'dnp') {
+        cls = 'cap-none'; text = '–';
+        title = `Neither ${capName} nor the vice-captain played: no captain points`;
+      } else {
+        cls = `cap-vice cap-${viceState}`;
+        text = viceState === 'done' ? 'V ✓' : 'V';
+        title = `${capName} didn't play, so vice-captain ${name} has the armband` +
+          { pre: ' (yet to play)', live: ' (playing now)', done: ' (played)' }[viceState];
+      }
+    }
+    capEl.className = `team-captain ${cls}` + (isTC ? ' tc' : '');
+    capEl.querySelector('.cap-badge-sm').textContent = text;
+    capEl.querySelector('.cap-badge-sm').title = title;
+    capEl.querySelector('.cap-name').textContent = name || '';
+    capEl.title = title;
   });
 }
 
