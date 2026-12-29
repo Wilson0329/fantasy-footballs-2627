@@ -445,15 +445,15 @@
     "B": {
       "teams": [
         {
-          "entry_id": 1442119,
-          "name": "GVG XI *",
-          "manager": "George Georgiou",
-          "seeding_points": 759
-        },
-        {
           "entry_id": 6415977,
           "name": "Call the Tzolis",
           "manager": "Adam Georghiou",
+          "seeding_points": 759
+        },
+        {
+          "entry_id": 1442119,
+          "name": "GVG XI *",
+          "manager": "George Georgiou",
           "seeding_points": 759
         },
         {
@@ -489,11 +489,11 @@
           "matches": [
             {
               "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
-                "score": 43,
-                "captain_pts": 3,
-                "vice_pts": 2
+                "entry_id": 6415977,
+                "name": "Call the Tzolis",
+                "score": 36,
+                "captain_pts": 16,
+                "vice_pts": 1
               },
               "away": {
                 "entry_id": 3285103,
@@ -502,16 +502,16 @@
                 "captain_pts": 2,
                 "vice_pts": 5
               },
-              "result": "home",
+              "result": "away",
               "status": "complete"
             },
             {
               "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
-                "score": 36,
-                "captain_pts": 16,
-                "vice_pts": 1
+                "entry_id": 1442119,
+                "name": "GVG XI *",
+                "score": 43,
+                "captain_pts": 3,
+                "vice_pts": 2
               },
               "away": {
                 "entry_id": 153220,
@@ -550,8 +550,8 @@
           "matches": [
             {
               "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
+                "entry_id": 6415977,
+                "name": "Call the Tzolis",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -586,8 +586,8 @@
             },
             {
               "home": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
+                "entry_id": 1442119,
+                "name": "GVG XI *",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -611,8 +611,8 @@
           "matches": [
             {
               "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
+                "entry_id": 6415977,
+                "name": "Call the Tzolis",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -654,8 +654,8 @@
                 "vice_pts": null
               },
               "away": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
+                "entry_id": 1442119,
+                "name": "GVG XI *",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -672,8 +672,8 @@
           "matches": [
             {
               "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
+                "entry_id": 6415977,
+                "name": "Call the Tzolis",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -697,8 +697,8 @@
                 "vice_pts": null
               },
               "away": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
+                "entry_id": 1442119,
+                "name": "GVG XI *",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -733,15 +733,15 @@
           "matches": [
             {
               "home": {
-                "entry_id": 1442119,
-                "name": "GVG XI *",
+                "entry_id": 6415977,
+                "name": "Call the Tzolis",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
               },
               "away": {
-                "entry_id": 6415977,
-                "name": "Call the Tzolis",
+                "entry_id": 1442119,
+                "name": "GVG XI *",
                 "score": null,
                 "captain_pts": null,
                 "vice_pts": null
@@ -798,7 +798,7 @@
           "drawn": 0,
           "lost": 0,
           "points_for": 53,
-          "points_against": 36,
+          "points_against": 43,
           "cup_points": 2,
           "position": 1,
           "qualified": false
@@ -818,29 +818,29 @@
           "qualified": false
         },
         {
-          "entry_id": 1442119,
-          "name": "GVG XI *",
-          "manager": "George Georgiou",
+          "entry_id": 3285103,
+          "name": "Super Park Rateta FC",
+          "manager": "David Pontin",
           "played": 1,
           "won": 1,
           "drawn": 0,
           "lost": 0,
           "points_for": 43,
-          "points_against": 43,
+          "points_against": 36,
           "cup_points": 2,
           "position": 3,
           "qualified": false
         },
         {
-          "entry_id": 3285103,
-          "name": "Super Park Rateta FC",
-          "manager": "David Pontin",
+          "entry_id": 1442119,
+          "name": "GVG XI *",
+          "manager": "George Georgiou",
           "played": 1,
           "won": 0,
           "drawn": 0,
           "lost": 1,
           "points_for": 43,
-          "points_against": 43,
+          "points_against": 53,
           "cup_points": 0,
           "position": 4,
           "qualified": false
@@ -854,7 +854,7 @@
           "drawn": 0,
           "lost": 1,
           "points_for": 36,
-          "points_against": 53,
+          "points_against": 43,
           "cup_points": 0,
           "position": 5,
           "qualified": false

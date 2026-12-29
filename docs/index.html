@@ -4009,6 +4009,17 @@ async function refreshCupLiveScores() {
   updateLastPolled();
 }
 
+// True if cup_data.json has fixtures for this GW whose results aren't written yet.
+function cupRoundPending(data, gw) {
+  const groupPending = ['groups', 'groups2'].some(gk => Object.values(data[gk] || {}).some(g =>
+    (g.fixtures || []).some(r => r.gw === gw && r.matches.length && r.status !== 'complete')));
+  const semiPending = (data.knockout?.semi_finals || []).some(sf => sf.team_a?.entry_id &&
+    (sf.legs || []).some(l => l.gw === gw && l.status !== 'complete'));
+  const f = data.knockout?.final;
+  const finalPending = !!(f && f.gw === gw && f.team_a?.entry_id && f.status !== 'complete');
+  return groupPending || semiPending || finalPending;
+}
+
 function startCupLivePoll(gw) {
   if (_cupLiveInterval) return;
   _cupLiveGW = gw;
@@ -8147,15 +8158,18 @@ function switchTab(tabName) {
         let cupLiveGW = null;
         try {
           const bs = _bootstrap || await getBootstrap();
-          const liveEvent = bs.events.find(e => e.is_current && !e.finished);
-          if (liveEvent) {
+          const current = bs.events.find(e => e.is_current);
+          // Live while the GW is in play — and also once FPL marks it finished but
+          // the nightly build hasn't written the results yet, so scores never
+          // drop back to "—" in that gap.
+          if (current && (!current.finished || cupRoundPending(_cupData, current.id))) {
             // Check if this GW is in any cup fixture
             const cupGWs = new Set();
             ['groups', 'groups2'].forEach(gk => Object.values(_cupData[gk] || {}).forEach(g => (g.fixtures || []).forEach(f => cupGWs.add(f.gw))));
             (_cupData.knockout?.semi_finals || []).forEach(sf => (sf.legs || []).forEach(l => cupGWs.add(l.gw)));
             if (_cupData.knockout?.final?.gw) cupGWs.add(_cupData.knockout.final.gw);
             getCupGWs().forEach(gw => cupGWs.add(gw));
-            if (cupGWs.has(liveEvent.id)) cupLiveGW = liveEvent.id;
+            if (cupGWs.has(current.id)) cupLiveGW = current.id;
           }
         } catch(e) { /* ignore */ }
         renderCup(_cupData, cupLiveGW);
