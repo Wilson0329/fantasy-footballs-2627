@@ -1791,9 +1791,6 @@
     .cls-count { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; font-weight: 700; }
     .cls-side.home .cls-count { justify-content: flex-end; }
     .cls-playing { color: var(--win, #16a34a); } .cls-tostart { color: var(--purple); } .cls-done { color: var(--muted); font-weight: 600; }
-    .cls-names { font-size: 0.64rem; line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
-    .cls-name-playing { color: var(--win, #16a34a); font-weight: 600; }
-    .cls-name-tostart { color: var(--muted); }
     .cls-tb { grid-column: 1 / -1; order: 3; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; text-align: center; padding: 0.25rem 0.6rem; border-radius: 8px; background: var(--surface2); }
     .cls-tb.level { background: rgba(245,158,11,0.16); color: #92400e; }
     .cls-tb-label { font-size: 0.58rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -4047,13 +4044,9 @@ function fillCupLiveStrip(strip, h, a) {
     const parts = [];
     if (d.playing.length) parts.push(el('span', { className: 'cls-playing' }, `▶ ${d.playing.length} playing`));
     if (d.toStart.length) parts.push(el('span', { className: 'cls-tostart' }, `${d.toStart.length} to play`));
-    const names = [
-      ...d.playing.map(n => el('span', { className: 'cls-name-playing' }, n)),
-      ...d.toStart.map(n => el('span', { className: 'cls-name-tostart' }, n)),
-    ].flatMap((n, i) => (i ? [', ', n] : [n]));
+    // Counts only: who's who is on the pitch (View squads).
     return el('div', { className: `cls-side ${align}` },
-      el('div', { className: 'cls-count' }, ...(done ? [el('span', { className: 'cls-done' }, 'All played')] : parts)),
-      names.length ? el('div', { className: 'cls-names' }, ...names) : null);
+      el('div', { className: 'cls-count' }, ...(done ? [el('span', { className: 'cls-done' }, 'All played')] : parts)));
   };
   let mid = null;
   if (strip.dataset.stripTb) {
