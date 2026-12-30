@@ -1,7 +1,7 @@
 {
   "metadata": {
     "league_id": 271949,
-    "last_updated": "2026-12-29",
+    "last_updated": "2026-12-30",
     "current_gw": 18,
     "season": "2026/27",
     "stats_from_gw": 6
@@ -2026,8 +2026,8 @@
       "entry_id": 7067293,
       "name": "Kayode Ugly",
       "manager": "Ed Pragnell",
-      "total_bench_points": 92,
-      "avg_bench_per_gw": 7.1,
+      "total_bench_points": 105,
+      "avg_bench_per_gw": 8.1,
       "by_gw": [
         {
           "gw": 6,
@@ -2079,7 +2079,129 @@
         },
         {
           "gw": 18,
-          "bench_pts": 0
+          "bench_pts": 13
+        }
+      ]
+    },
+    {
+      "entry_id": 3285103,
+      "name": "Super Park Rateta FC",
+      "manager": "David Pontin",
+      "total_bench_points": 89,
+      "avg_bench_per_gw": 6.8,
+      "by_gw": [
+        {
+          "gw": 6,
+          "bench_pts": 5
+        },
+        {
+          "gw": 7,
+          "bench_pts": 3
+        },
+        {
+          "gw": 8,
+          "bench_pts": 15
+        },
+        {
+          "gw": 9,
+          "bench_pts": 9
+        },
+        {
+          "gw": 10,
+          "bench_pts": 14
+        },
+        {
+          "gw": 11,
+          "bench_pts": 11
+        },
+        {
+          "gw": 12,
+          "bench_pts": 2
+        },
+        {
+          "gw": 13,
+          "bench_pts": 2
+        },
+        {
+          "gw": 14,
+          "bench_pts": 15
+        },
+        {
+          "gw": 15,
+          "bench_pts": -1
+        },
+        {
+          "gw": 16,
+          "bench_pts": 6
+        },
+        {
+          "gw": 17,
+          "bench_pts": 1
+        },
+        {
+          "gw": 18,
+          "bench_pts": 7
+        }
+      ]
+    },
+    {
+      "entry_id": 8444994,
+      "name": "Silverware Foxes *",
+      "manager": "Charles Smith",
+      "total_bench_points": 83,
+      "avg_bench_per_gw": 6.4,
+      "by_gw": [
+        {
+          "gw": 6,
+          "bench_pts": 2
+        },
+        {
+          "gw": 7,
+          "bench_pts": 9
+        },
+        {
+          "gw": 8,
+          "bench_pts": 8
+        },
+        {
+          "gw": 9,
+          "bench_pts": 5
+        },
+        {
+          "gw": 10,
+          "bench_pts": 5
+        },
+        {
+          "gw": 11,
+          "bench_pts": 1
+        },
+        {
+          "gw": 12,
+          "bench_pts": 12
+        },
+        {
+          "gw": 13,
+          "bench_pts": 1
+        },
+        {
+          "gw": 14,
+          "bench_pts": 3
+        },
+        {
+          "gw": 15,
+          "bench_pts": 11
+        },
+        {
+          "gw": 16,
+          "bench_pts": 4
+        },
+        {
+          "gw": 17,
+          "bench_pts": 2
+        },
+        {
+          "gw": 18,
+          "bench_pts": 20
         }
       ]
     },
@@ -2137,67 +2259,6 @@
         {
           "gw": 17,
           "bench_pts": 7
-        },
-        {
-          "gw": 18,
-          "bench_pts": 0
-        }
-      ]
-    },
-    {
-      "entry_id": 3285103,
-      "name": "Super Park Rateta FC",
-      "manager": "David Pontin",
-      "total_bench_points": 82,
-      "avg_bench_per_gw": 6.3,
-      "by_gw": [
-        {
-          "gw": 6,
-          "bench_pts": 5
-        },
-        {
-          "gw": 7,
-          "bench_pts": 3
-        },
-        {
-          "gw": 8,
-          "bench_pts": 15
-        },
-        {
-          "gw": 9,
-          "bench_pts": 9
-        },
-        {
-          "gw": 10,
-          "bench_pts": 14
-        },
-        {
-          "gw": 11,
-          "bench_pts": 11
-        },
-        {
-          "gw": 12,
-          "bench_pts": 2
-        },
-        {
-          "gw": 13,
-          "bench_pts": 2
-        },
-        {
-          "gw": 14,
-          "bench_pts": 15
-        },
-        {
-          "gw": 15,
-          "bench_pts": -1
-        },
-        {
-          "gw": 16,
-          "bench_pts": 6
-        },
-        {
-          "gw": 17,
-          "bench_pts": 1
         },
         {
           "gw": 18,
@@ -2267,72 +2328,11 @@
       ]
     },
     {
-      "entry_id": 8444994,
-      "name": "Silverware Foxes *",
-      "manager": "Charles Smith",
-      "total_bench_points": 63,
-      "avg_bench_per_gw": 4.8,
-      "by_gw": [
-        {
-          "gw": 6,
-          "bench_pts": 2
-        },
-        {
-          "gw": 7,
-          "bench_pts": 9
-        },
-        {
-          "gw": 8,
-          "bench_pts": 8
-        },
-        {
-          "gw": 9,
-          "bench_pts": 5
-        },
-        {
-          "gw": 10,
-          "bench_pts": 5
-        },
-        {
-          "gw": 11,
-          "bench_pts": 1
-        },
-        {
-          "gw": 12,
-          "bench_pts": 12
-        },
-        {
-          "gw": 13,
-          "bench_pts": 1
-        },
-        {
-          "gw": 14,
-          "bench_pts": 3
-        },
-        {
-          "gw": 15,
-          "bench_pts": 11
-        },
-        {
-          "gw": 16,
-          "bench_pts": 4
-        },
-        {
-          "gw": 17,
-          "bench_pts": 2
-        },
-        {
-          "gw": 18,
-          "bench_pts": 0
-        }
-      ]
-    },
-    {
       "entry_id": 5194548,
       "name": "Habibi Jeebies",
       "manager": "Arun Quayum",
-      "total_bench_points": 59,
-      "avg_bench_per_gw": 4.5,
+      "total_bench_points": 60,
+      "avg_bench_per_gw": 4.6,
       "by_gw": [
         {
           "gw": 6,
@@ -2384,7 +2384,7 @@
         },
         {
           "gw": 18,
-          "bench_pts": 0
+          "bench_pts": 1
         }
       ]
     },
@@ -2450,6 +2450,67 @@
       ]
     },
     {
+      "entry_id": 1442119,
+      "name": "GVG XI *",
+      "manager": "George Georgiou",
+      "total_bench_points": 32,
+      "avg_bench_per_gw": 2.5,
+      "by_gw": [
+        {
+          "gw": 6,
+          "bench_pts": 0
+        },
+        {
+          "gw": 7,
+          "bench_pts": 0
+        },
+        {
+          "gw": 8,
+          "bench_pts": 0
+        },
+        {
+          "gw": 9,
+          "bench_pts": 0
+        },
+        {
+          "gw": 10,
+          "bench_pts": 2
+        },
+        {
+          "gw": 11,
+          "bench_pts": 0
+        },
+        {
+          "gw": 12,
+          "bench_pts": 3
+        },
+        {
+          "gw": 13,
+          "bench_pts": 3
+        },
+        {
+          "gw": 14,
+          "bench_pts": 0
+        },
+        {
+          "gw": 15,
+          "bench_pts": 2
+        },
+        {
+          "gw": 16,
+          "bench_pts": 0
+        },
+        {
+          "gw": 17,
+          "bench_pts": 6
+        },
+        {
+          "gw": 18,
+          "bench_pts": 16
+        }
+      ]
+    },
+    {
       "entry_id": 6815970,
       "name": "Tonali-tarian",
       "manager": "Dominic Byrne",
@@ -2511,15 +2572,15 @@
       ]
     },
     {
-      "entry_id": 1442119,
-      "name": "GVG XI *",
-      "manager": "George Georgiou",
+      "entry_id": 153220,
+      "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
+      "manager": "Anthony Savvides",
       "total_bench_points": 16,
       "avg_bench_per_gw": 1.2,
       "by_gw": [
         {
           "gw": 6,
-          "bench_pts": 0
+          "bench_pts": 1
         },
         {
           "gw": 7,
@@ -2535,39 +2596,39 @@
         },
         {
           "gw": 10,
-          "bench_pts": 2
+          "bench_pts": 0
         },
         {
           "gw": 11,
-          "bench_pts": 0
+          "bench_pts": 5
         },
         {
           "gw": 12,
-          "bench_pts": 3
+          "bench_pts": 0
         },
         {
           "gw": 13,
-          "bench_pts": 3
+          "bench_pts": 0
         },
         {
           "gw": 14,
-          "bench_pts": 0
+          "bench_pts": 4
         },
         {
           "gw": 15,
-          "bench_pts": 2
+          "bench_pts": 0
         },
         {
           "gw": 16,
-          "bench_pts": 0
+          "bench_pts": 2
         },
         {
           "gw": 17,
-          "bench_pts": 6
+          "bench_pts": 3
         },
         {
           "gw": 18,
-          "bench_pts": 0
+          "bench_pts": 1
         }
       ]
     },
@@ -2625,67 +2686,6 @@
         {
           "gw": 17,
           "bench_pts": 0
-        },
-        {
-          "gw": 18,
-          "bench_pts": 0
-        }
-      ]
-    },
-    {
-      "entry_id": 153220,
-      "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
-      "manager": "Anthony Savvides",
-      "total_bench_points": 15,
-      "avg_bench_per_gw": 1.2,
-      "by_gw": [
-        {
-          "gw": 6,
-          "bench_pts": 1
-        },
-        {
-          "gw": 7,
-          "bench_pts": 0
-        },
-        {
-          "gw": 8,
-          "bench_pts": 0
-        },
-        {
-          "gw": 9,
-          "bench_pts": 0
-        },
-        {
-          "gw": 10,
-          "bench_pts": 0
-        },
-        {
-          "gw": 11,
-          "bench_pts": 5
-        },
-        {
-          "gw": 12,
-          "bench_pts": 0
-        },
-        {
-          "gw": 13,
-          "bench_pts": 0
-        },
-        {
-          "gw": 14,
-          "bench_pts": 4
-        },
-        {
-          "gw": 15,
-          "bench_pts": 0
-        },
-        {
-          "gw": 16,
-          "bench_pts": 2
-        },
-        {
-          "gw": 17,
-          "bench_pts": 3
         },
         {
           "gw": 18,
