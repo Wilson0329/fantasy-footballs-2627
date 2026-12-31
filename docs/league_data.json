@@ -1,7 +1,7 @@
 {
   "metadata": {
     "league_id": 271949,
-    "last_updated": "2026-12-30",
+    "last_updated": "2026-12-31",
     "current_gw": 18,
     "season": "2026/27",
     "stats_from_gw": 6
@@ -13,8 +13,8 @@
       "entry_id": 5171746,
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
-      "total_points": 1040,
-      "gw_points": 55
+      "total_points": 1041,
+      "gw_points": 56
     },
     {
       "rank": 2,
@@ -22,8 +22,8 @@
       "entry_id": 8444994,
       "name": "Silverware Foxes *",
       "manager": "Charles Smith",
-      "total_points": 1000,
-      "gw_points": 46
+      "total_points": 1014,
+      "gw_points": 60
     },
     {
       "rank": 3,
@@ -31,8 +31,8 @@
       "entry_id": 1552043,
       "name": "Respect The CV ****",
       "manager": "Joe Wilson",
-      "total_points": 947,
-      "gw_points": 64
+      "total_points": 942,
+      "gw_points": 59
     },
     {
       "rank": 4,
@@ -40,8 +40,8 @@
       "entry_id": 5194548,
       "name": "Habibi Jeebies",
       "manager": "Arun Quayum",
-      "total_points": 925,
-      "gw_points": 28
+      "total_points": 927,
+      "gw_points": 30
     },
     {
       "rank": 5,
@@ -49,8 +49,8 @@
       "entry_id": 5291090,
       "name": "Change Name***",
       "manager": "Jason Knightly",
-      "total_points": 915,
-      "gw_points": 53
+      "total_points": 917,
+      "gw_points": 55
     },
     {
       "rank": 6,
@@ -58,8 +58,8 @@
       "entry_id": 1442119,
       "name": "GVG XI *",
       "manager": "George Georgiou",
-      "total_points": 896,
-      "gw_points": 48
+      "total_points": 912,
+      "gw_points": 64
     },
     {
       "rank": 7,
@@ -67,8 +67,8 @@
       "entry_id": 7067293,
       "name": "Kayode Ugly",
       "manager": "Ed Pragnell",
-      "total_points": 885,
-      "gw_points": 32
+      "total_points": 894,
+      "gw_points": 41
     },
     {
       "rank": 8,
@@ -76,8 +76,8 @@
       "entry_id": 6415977,
       "name": "Call the Tzolis",
       "manager": "Adam Georghiou",
-      "total_points": 873,
-      "gw_points": 30
+      "total_points": 875,
+      "gw_points": 32
     },
     {
       "rank": 9,
@@ -112,8 +112,8 @@
       "entry_id": 3285103,
       "name": "Super Park Rateta FC",
       "manager": "David Pontin",
-      "total_points": 809,
-      "gw_points": 44
+      "total_points": 816,
+      "gw_points": 51
     }
   ],
   "trade_differential": [
@@ -425,7 +425,7 @@
       "entry_id": 1552043,
       "name": "Respect The CV ****",
       "manager": "Joe Wilson",
-      "net_gain": 4,
+      "net_gain": 3,
       "trades": [
         {
           "gw": 10,
@@ -438,10 +438,10 @@
           "player_in": {
             "id": 16,
             "name": "Madueke",
-            "pts_while_held": 35,
+            "pts_while_held": 34,
             "still_in_squad": true
           },
-          "differential": 6
+          "differential": 5
         },
         {
           "gw": 13,
@@ -522,7 +522,7 @@
       "entry_id": 5171746,
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
-      "total_captain_bonus": 87,
+      "total_captain_bonus": 89,
       "by_gw": [
         {
           "gw": 6,
@@ -619,6 +619,14 @@
           "multiplier": 2,
           "raw_pts": 12,
           "bonus": 12
+        },
+        {
+          "gw": 18,
+          "player_id": 411,
+          "player": "Haaland",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
         }
       ]
     },
@@ -626,7 +634,7 @@
       "entry_id": 1442119,
       "name": "GVG XI *",
       "manager": "George Georgiou",
-      "total_captain_bonus": 67,
+      "total_captain_bonus": 83,
       "by_gw": [
         {
           "gw": 6,
@@ -723,6 +731,126 @@
           "multiplier": 2,
           "raw_pts": 5,
           "bonus": 5
+        },
+        {
+          "gw": 18,
+          "player_id": 40,
+          "player": "Rogers",
+          "multiplier": 2,
+          "raw_pts": 16,
+          "bonus": 16
+        }
+      ]
+    },
+    {
+      "entry_id": 1552043,
+      "name": "Respect The CV ****",
+      "manager": "Joe Wilson",
+      "total_captain_bonus": 66,
+      "by_gw": [
+        {
+          "gw": 6,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 1,
+          "bonus": 1
+        },
+        {
+          "gw": 7,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 1,
+          "bonus": 1
+        },
+        {
+          "gw": 8,
+          "player_id": 366,
+          "player": "Wirtz",
+          "multiplier": 2,
+          "raw_pts": 6,
+          "bonus": 6
+        },
+        {
+          "gw": 9,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 10,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 10,
+          "bonus": 10
+        },
+        {
+          "gw": 11,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 12,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 4,
+          "bonus": 4
+        },
+        {
+          "gw": 13,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 1,
+          "bonus": 1
+        },
+        {
+          "gw": 14,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 16,
+          "bonus": 16
+        },
+        {
+          "gw": 15,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 3,
+          "bonus": 3
+        },
+        {
+          "gw": 16,
+          "player_id": 366,
+          "player": "Wirtz",
+          "multiplier": 2,
+          "raw_pts": 6,
+          "bonus": 6
+        },
+        {
+          "gw": 17,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 6,
+          "bonus": 6
+        },
+        {
+          "gw": 18,
+          "player_id": 426,
+          "player": "B.Fernandes",
+          "multiplier": 2,
+          "raw_pts": 8,
+          "bonus": 8
         }
       ]
     },
@@ -730,7 +858,7 @@
       "entry_id": 5194548,
       "name": "Habibi Jeebies",
       "manager": "Arun Quayum",
-      "total_captain_bonus": 60,
+      "total_captain_bonus": 65,
       "by_gw": [
         {
           "gw": 6,
@@ -827,214 +955,126 @@
           "multiplier": 2,
           "raw_pts": 17,
           "bonus": 17
+        },
+        {
+          "gw": 18,
+          "player_id": 165,
+          "player": "Jo\u00e3o Pedro",
+          "multiplier": 2,
+          "raw_pts": 5,
+          "bonus": 5
         }
       ]
     },
     {
-      "entry_id": 1552043,
-      "name": "Respect The CV ****",
-      "manager": "Joe Wilson",
-      "total_captain_bonus": 58,
+      "entry_id": 6815970,
+      "name": "Tonali-tarian",
+      "manager": "Dominic Byrne",
+      "total_captain_bonus": 59,
       "by_gw": [
         {
           "gw": 6,
-          "player_id": 426,
-          "player": "B.Fernandes",
+          "player_id": 4,
+          "player": "Gabriel",
           "multiplier": 2,
-          "raw_pts": 1,
-          "bonus": 1
+          "raw_pts": 2,
+          "bonus": 2
         },
         {
           "gw": 7,
-          "player_id": 426,
-          "player": "B.Fernandes",
-          "multiplier": 2,
-          "raw_pts": 1,
-          "bonus": 1
-        },
-        {
-          "gw": 8,
-          "player_id": 366,
-          "player": "Wirtz",
-          "multiplier": 2,
-          "raw_pts": 6,
-          "bonus": 6
-        },
-        {
-          "gw": 9,
-          "player_id": 426,
-          "player": "B.Fernandes",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 10,
-          "player_id": 426,
-          "player": "B.Fernandes",
-          "multiplier": 2,
-          "raw_pts": 10,
-          "bonus": 10
-        },
-        {
-          "gw": 11,
-          "player_id": 426,
-          "player": "B.Fernandes",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 12,
-          "player_id": 426,
-          "player": "B.Fernandes",
+          "player_id": 526,
+          "player": "Solanke",
           "multiplier": 2,
           "raw_pts": 4,
           "bonus": 4
         },
         {
-          "gw": 13,
-          "player_id": 426,
-          "player": "B.Fernandes",
-          "multiplier": 2,
-          "raw_pts": 1,
-          "bonus": 1
-        },
-        {
-          "gw": 14,
-          "player_id": 426,
-          "player": "B.Fernandes",
-          "multiplier": 2,
-          "raw_pts": 16,
-          "bonus": 16
-        },
-        {
-          "gw": 15,
-          "player_id": 426,
-          "player": "B.Fernandes",
-          "multiplier": 2,
-          "raw_pts": 3,
-          "bonus": 3
-        },
-        {
-          "gw": 16,
-          "player_id": 366,
-          "player": "Wirtz",
-          "multiplier": 2,
-          "raw_pts": 6,
-          "bonus": 6
-        },
-        {
-          "gw": 17,
-          "player_id": 426,
-          "player": "B.Fernandes",
-          "multiplier": 2,
-          "raw_pts": 6,
-          "bonus": 6
-        }
-      ]
-    },
-    {
-      "entry_id": 8444994,
-      "name": "Silverware Foxes *",
-      "manager": "Charles Smith",
-      "total_captain_bonus": 54,
-      "by_gw": [
-        {
-          "gw": 6,
-          "player_id": 154,
-          "player": "Palmer",
-          "multiplier": 2,
-          "raw_pts": 8,
-          "bonus": 8
-        },
-        {
-          "gw": 7,
-          "player_id": 154,
-          "player": "Palmer",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
           "gw": 8,
-          "player_id": 154,
-          "player": "Palmer",
+          "player_id": 106,
+          "player": "Thiago",
           "multiplier": 2,
-          "raw_pts": -1,
-          "bonus": -1
+          "raw_pts": 5,
+          "bonus": 5
         },
         {
           "gw": 9,
-          "player_id": 166,
-          "player": "N.Jackson",
+          "player_id": 106,
+          "player": "Thiago",
           "multiplier": 2,
           "raw_pts": 9,
           "bonus": 9
         },
         {
           "gw": 10,
-          "player_id": 154,
-          "player": "Palmer",
+          "player_id": 4,
+          "player": "Gabriel",
           "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
+          "raw_pts": 8,
+          "bonus": 8
         },
         {
           "gw": 11,
-          "player_id": 166,
-          "player": "N.Jackson",
+          "player_id": 4,
+          "player": "Gabriel",
           "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
+          "raw_pts": 1,
+          "bonus": 1
         },
         {
           "gw": 12,
-          "player_id": 166,
-          "player": "N.Jackson",
+          "player_id": 526,
+          "player": "Solanke",
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
         },
         {
           "gw": 13,
-          "player_id": 154,
-          "player": "Palmer",
+          "player_id": 4,
+          "player": "Gabriel",
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
         },
         {
           "gw": 14,
-          "player_id": 166,
-          "player": "N.Jackson",
+          "player_id": 526,
+          "player": "Solanke",
           "multiplier": 2,
-          "raw_pts": 1,
-          "bonus": 1
+          "raw_pts": 2,
+          "bonus": 2
         },
         {
           "gw": 15,
-          "player_id": 166,
-          "player": "N.Jackson",
+          "player_id": 106,
+          "player": "Thiago",
           "multiplier": 2,
-          "raw_pts": 20,
-          "bonus": 20
+          "raw_pts": 2,
+          "bonus": 2
         },
         {
           "gw": 16,
-          "player_id": 154,
-          "player": "Palmer",
+          "player_id": 106,
+          "player": "Thiago",
           "multiplier": 2,
-          "raw_pts": 1,
-          "bonus": 1
+          "raw_pts": 5,
+          "bonus": 5
         },
         {
           "gw": 17,
-          "player_id": 154,
-          "player": "Palmer",
+          "player_id": 106,
+          "player": "Thiago",
           "multiplier": 2,
-          "raw_pts": 6,
-          "bonus": 6
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 18,
+          "player_id": 106,
+          "player": "Thiago",
+          "multiplier": 2,
+          "raw_pts": 15,
+          "bonus": 15
         }
       ]
     },
@@ -1042,7 +1082,7 @@
       "entry_id": 3285103,
       "name": "Super Park Rateta FC",
       "manager": "David Pontin",
-      "total_captain_bonus": 53,
+      "total_captain_bonus": 58,
       "by_gw": [
         {
           "gw": 6,
@@ -1139,214 +1179,126 @@
           "multiplier": 2,
           "raw_pts": 3,
           "bonus": 3
+        },
+        {
+          "gw": 18,
+          "player_id": 427,
+          "player": "Mbeumo",
+          "multiplier": 2,
+          "raw_pts": 5,
+          "bonus": 5
         }
       ]
     },
     {
-      "entry_id": 5291090,
-      "name": "Change Name***",
-      "manager": "Jason Knightly",
-      "total_captain_bonus": 50,
+      "entry_id": 8444994,
+      "name": "Silverware Foxes *",
+      "manager": "Charles Smith",
+      "total_captain_bonus": 57,
       "by_gw": [
         {
           "gw": 6,
-          "player_id": 480,
-          "player": "Gibbs-White",
+          "player_id": 154,
+          "player": "Palmer",
           "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
+          "raw_pts": 8,
+          "bonus": 8
         },
         {
           "gw": 7,
-          "player_id": 124,
-          "player": "Gro\u00df",
+          "player_id": 154,
+          "player": "Palmer",
           "multiplier": 2,
-          "raw_pts": 5,
-          "bonus": 5
+          "raw_pts": 2,
+          "bonus": 2
         },
         {
           "gw": 8,
-          "player_id": 480,
-          "player": "Gibbs-White",
+          "player_id": 154,
+          "player": "Palmer",
           "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
+          "raw_pts": -1,
+          "bonus": -1
         },
         {
           "gw": 9,
-          "player_id": 480,
-          "player": "Gibbs-White",
+          "player_id": 166,
+          "player": "N.Jackson",
+          "multiplier": 2,
+          "raw_pts": 9,
+          "bonus": 9
+        },
+        {
+          "gw": 10,
+          "player_id": 154,
+          "player": "Palmer",
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
         },
         {
-          "gw": 10,
-          "player_id": 115,
-          "player": "De Cuyper",
+          "gw": 11,
+          "player_id": 166,
+          "player": "N.Jackson",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 12,
+          "player_id": 166,
+          "player": "N.Jackson",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 13,
+          "player_id": 154,
+          "player": "Palmer",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 14,
+          "player_id": 166,
+          "player": "N.Jackson",
+          "multiplier": 2,
+          "raw_pts": 1,
+          "bonus": 1
+        },
+        {
+          "gw": 15,
+          "player_id": 166,
+          "player": "N.Jackson",
+          "multiplier": 2,
+          "raw_pts": 20,
+          "bonus": 20
+        },
+        {
+          "gw": 16,
+          "player_id": 154,
+          "player": "Palmer",
+          "multiplier": 2,
+          "raw_pts": 1,
+          "bonus": 1
+        },
+        {
+          "gw": 17,
+          "player_id": 154,
+          "player": "Palmer",
           "multiplier": 2,
           "raw_pts": 6,
           "bonus": 6
         },
         {
-          "gw": 11,
-          "player_id": 115,
-          "player": "De Cuyper",
-          "multiplier": 2,
-          "raw_pts": 1,
-          "bonus": 1
-        },
-        {
-          "gw": 12,
-          "player_id": 480,
-          "player": "Gibbs-White",
-          "multiplier": 2,
-          "raw_pts": 13,
-          "bonus": 13
-        },
-        {
-          "gw": 13,
-          "player_id": 368,
-          "player": "Szoboszlai",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 14,
-          "player_id": 480,
-          "player": "Gibbs-White",
+          "gw": 18,
+          "player_id": 154,
+          "player": "Palmer",
           "multiplier": 2,
           "raw_pts": 3,
           "bonus": 3
-        },
-        {
-          "gw": 15,
-          "player_id": 115,
-          "player": "De Cuyper",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 16,
-          "player_id": 480,
-          "player": "Gibbs-White",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 17,
-          "player_id": 115,
-          "player": "De Cuyper",
-          "multiplier": 2,
-          "raw_pts": 10,
-          "bonus": 10
-        }
-      ]
-    },
-    {
-      "entry_id": 6415977,
-      "name": "Call the Tzolis",
-      "manager": "Adam Georghiou",
-      "total_captain_bonus": 50,
-      "by_gw": [
-        {
-          "gw": 6,
-          "player_id": 12,
-          "player": "Saka",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 7,
-          "player_id": 12,
-          "player": "Saka",
-          "multiplier": 2,
-          "raw_pts": 3,
-          "bonus": 3
-        },
-        {
-          "gw": 8,
-          "player_id": 8,
-          "player": "Calafiori",
-          "multiplier": 2,
-          "raw_pts": 1,
-          "bonus": 1
-        },
-        {
-          "gw": 9,
-          "player_id": 295,
-          "player": "McBurnie",
-          "multiplier": 2,
-          "raw_pts": 12,
-          "bonus": 12
-        },
-        {
-          "gw": 10,
-          "player_id": 67,
-          "player": "Rayan",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 11,
-          "player_id": 67,
-          "player": "Rayan",
-          "multiplier": 2,
-          "raw_pts": 3,
-          "bonus": 3
-        },
-        {
-          "gw": 12,
-          "player_id": 67,
-          "player": "Rayan",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 13,
-          "player_id": 67,
-          "player": "Rayan",
-          "multiplier": 2,
-          "raw_pts": 3,
-          "bonus": 3
-        },
-        {
-          "gw": 14,
-          "player_id": 67,
-          "player": "Rayan",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 15,
-          "player_id": 67,
-          "player": "Rayan",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
-        },
-        {
-          "gw": 16,
-          "player_id": 127,
-          "player": "Gomez",
-          "multiplier": 2,
-          "raw_pts": 16,
-          "bonus": 16
-        },
-        {
-          "gw": 17,
-          "player_id": 127,
-          "player": "Gomez",
-          "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
         }
       ]
     },
@@ -1354,7 +1306,7 @@
       "entry_id": 153220,
       "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
       "manager": "Anthony Savvides",
-      "total_captain_bonus": 50,
+      "total_captain_bonus": 55,
       "by_gw": [
         {
           "gw": 6,
@@ -1451,107 +1403,235 @@
           "multiplier": 2,
           "raw_pts": 9,
           "bonus": 9
+        },
+        {
+          "gw": 18,
+          "player_id": 26,
+          "player": "Havertz",
+          "multiplier": 2,
+          "raw_pts": 5,
+          "bonus": 5
         }
       ]
     },
     {
-      "entry_id": 6815970,
-      "name": "Tonali-tarian",
-      "manager": "Dominic Byrne",
-      "total_captain_bonus": 44,
+      "entry_id": 6415977,
+      "name": "Call the Tzolis",
+      "manager": "Adam Georghiou",
+      "total_captain_bonus": 53,
       "by_gw": [
         {
           "gw": 6,
-          "player_id": 4,
-          "player": "Gabriel",
+          "player_id": 12,
+          "player": "Saka",
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
         },
         {
           "gw": 7,
-          "player_id": 526,
-          "player": "Solanke",
+          "player_id": 12,
+          "player": "Saka",
           "multiplier": 2,
-          "raw_pts": 4,
-          "bonus": 4
+          "raw_pts": 3,
+          "bonus": 3
         },
         {
           "gw": 8,
-          "player_id": 106,
-          "player": "Thiago",
-          "multiplier": 2,
-          "raw_pts": 5,
-          "bonus": 5
-        },
-        {
-          "gw": 9,
-          "player_id": 106,
-          "player": "Thiago",
-          "multiplier": 2,
-          "raw_pts": 9,
-          "bonus": 9
-        },
-        {
-          "gw": 10,
-          "player_id": 4,
-          "player": "Gabriel",
-          "multiplier": 2,
-          "raw_pts": 8,
-          "bonus": 8
-        },
-        {
-          "gw": 11,
-          "player_id": 4,
-          "player": "Gabriel",
+          "player_id": 8,
+          "player": "Calafiori",
           "multiplier": 2,
           "raw_pts": 1,
           "bonus": 1
         },
         {
+          "gw": 9,
+          "player_id": 295,
+          "player": "McBurnie",
+          "multiplier": 2,
+          "raw_pts": 12,
+          "bonus": 12
+        },
+        {
+          "gw": 10,
+          "player_id": 67,
+          "player": "Rayan",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 11,
+          "player_id": 67,
+          "player": "Rayan",
+          "multiplier": 2,
+          "raw_pts": 3,
+          "bonus": 3
+        },
+        {
           "gw": 12,
-          "player_id": 526,
-          "player": "Solanke",
+          "player_id": 67,
+          "player": "Rayan",
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
         },
         {
           "gw": 13,
-          "player_id": 4,
-          "player": "Gabriel",
+          "player_id": 67,
+          "player": "Rayan",
           "multiplier": 2,
-          "raw_pts": 2,
-          "bonus": 2
+          "raw_pts": 3,
+          "bonus": 3
         },
         {
           "gw": 14,
-          "player_id": 526,
-          "player": "Solanke",
+          "player_id": 67,
+          "player": "Rayan",
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
         },
         {
           "gw": 15,
-          "player_id": 106,
-          "player": "Thiago",
+          "player_id": 67,
+          "player": "Rayan",
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
         },
         {
           "gw": 16,
-          "player_id": 106,
-          "player": "Thiago",
+          "player_id": 127,
+          "player": "Gomez",
+          "multiplier": 2,
+          "raw_pts": 16,
+          "bonus": 16
+        },
+        {
+          "gw": 17,
+          "player_id": 127,
+          "player": "Gomez",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 18,
+          "player_id": 127,
+          "player": "Gomez",
+          "multiplier": 2,
+          "raw_pts": 3,
+          "bonus": 3
+        }
+      ]
+    },
+    {
+      "entry_id": 5291090,
+      "name": "Change Name***",
+      "manager": "Jason Knightly",
+      "total_captain_bonus": 52,
+      "by_gw": [
+        {
+          "gw": 6,
+          "player_id": 480,
+          "player": "Gibbs-White",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 7,
+          "player_id": 124,
+          "player": "Gro\u00df",
           "multiplier": 2,
           "raw_pts": 5,
           "bonus": 5
         },
         {
+          "gw": 8,
+          "player_id": 480,
+          "player": "Gibbs-White",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 9,
+          "player_id": 480,
+          "player": "Gibbs-White",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 10,
+          "player_id": 115,
+          "player": "De Cuyper",
+          "multiplier": 2,
+          "raw_pts": 6,
+          "bonus": 6
+        },
+        {
+          "gw": 11,
+          "player_id": 115,
+          "player": "De Cuyper",
+          "multiplier": 2,
+          "raw_pts": 1,
+          "bonus": 1
+        },
+        {
+          "gw": 12,
+          "player_id": 480,
+          "player": "Gibbs-White",
+          "multiplier": 2,
+          "raw_pts": 13,
+          "bonus": 13
+        },
+        {
+          "gw": 13,
+          "player_id": 368,
+          "player": "Szoboszlai",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 14,
+          "player_id": 480,
+          "player": "Gibbs-White",
+          "multiplier": 2,
+          "raw_pts": 3,
+          "bonus": 3
+        },
+        {
+          "gw": 15,
+          "player_id": 115,
+          "player": "De Cuyper",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
+          "gw": 16,
+          "player_id": 480,
+          "player": "Gibbs-White",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
+        },
+        {
           "gw": 17,
-          "player_id": 106,
-          "player": "Thiago",
+          "player_id": 115,
+          "player": "De Cuyper",
+          "multiplier": 2,
+          "raw_pts": 10,
+          "bonus": 10
+        },
+        {
+          "gw": 18,
+          "player_id": 115,
+          "player": "De Cuyper",
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
@@ -1562,7 +1642,7 @@
       "entry_id": 7067293,
       "name": "Kayode Ugly",
       "manager": "Ed Pragnell",
-      "total_captain_bonus": 39,
+      "total_captain_bonus": 41,
       "by_gw": [
         {
           "gw": 6,
@@ -1659,6 +1739,14 @@
           "multiplier": 2,
           "raw_pts": 2,
           "bonus": 2
+        },
+        {
+          "gw": 18,
+          "player_id": 379,
+          "player": "Isak",
+          "multiplier": 2,
+          "raw_pts": 2,
+          "bonus": 2
         }
       ]
     },
@@ -1666,7 +1754,7 @@
       "entry_id": 3523822,
       "name": "Pain in Dias",
       "manager": "Alexander Bodek",
-      "total_captain_bonus": 38,
+      "total_captain_bonus": 41,
       "by_gw": [
         {
           "gw": 6,
@@ -1763,219 +1851,227 @@
           "multiplier": 2,
           "raw_pts": 0,
           "bonus": 0
+        },
+        {
+          "gw": 18,
+          "player_id": 397,
+          "player": "Semenyo",
+          "multiplier": 2,
+          "raw_pts": 3,
+          "bonus": 3
         }
       ]
     }
   ],
   "form": [
     {
-      "entry_id": 5194548,
-      "name": "Habibi Jeebies",
-      "manager": "Arun Quayum",
-      "last5_scores": [
-        48,
-        36,
-        46,
-        51,
-        90
-      ],
-      "last5_gws": [
-        13,
-        14,
-        15,
-        16,
-        17
-      ],
-      "form_avg": 54.2,
-      "form_rank": 1
-    },
-    {
       "entry_id": 8444994,
       "name": "Silverware Foxes *",
       "manager": "Charles Smith",
       "last5_scores": [
-        39,
         50,
         87,
         37,
-        49
+        49,
+        60
       ],
       "last5_gws": [
-        13,
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "form_avg": 52.4,
-      "form_rank": 2
+      "form_avg": 56.6,
+      "form_rank": 1
     },
     {
       "entry_id": 5171746,
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
       "last5_scores": [
-        48,
         38,
         69,
         47,
-        46
-      ],
-      "last5_gws": [
-        13,
-        14,
-        15,
-        16,
-        17
-      ],
-      "form_avg": 49.6,
-      "form_rank": 3
-    },
-    {
-      "entry_id": 153220,
-      "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
-      "manager": "Anthony Savvides",
-      "last5_scores": [
-        32,
-        31,
-        58,
-        61,
-        46
-      ],
-      "last5_gws": [
-        13,
-        14,
-        15,
-        16,
-        17
-      ],
-      "form_avg": 45.6,
-      "form_rank": 4
-    },
-    {
-      "entry_id": 5291090,
-      "name": "Change Name***",
-      "manager": "Jason Knightly",
-      "last5_scores": [
-        48,
-        33,
-        42,
-        56,
-        44
-      ],
-      "last5_gws": [
-        13,
-        14,
-        15,
-        16,
-        17
-      ],
-      "form_avg": 44.6,
-      "form_rank": 5
-    },
-    {
-      "entry_id": 3285103,
-      "name": "Super Park Rateta FC",
-      "manager": "David Pontin",
-      "last5_scores": [
         46,
-        35,
-        69,
-        45,
-        23
+        56
       ],
       "last5_gws": [
-        13,
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "form_avg": 43.6,
-      "form_rank": 6
+      "form_avg": 51.2,
+      "form_rank": 2
     },
     {
-      "entry_id": 7067293,
-      "name": "Kayode Ugly",
-      "manager": "Ed Pragnell",
+      "entry_id": 5194548,
+      "name": "Habibi Jeebies",
+      "manager": "Arun Quayum",
       "last5_scores": [
-        54,
-        40,
-        45,
-        55,
-        17
+        36,
+        46,
+        51,
+        90,
+        30
       ],
       "last5_gws": [
-        13,
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "form_avg": 42.2,
-      "form_rank": 7
+      "form_avg": 50.6,
+      "form_rank": 3
     },
     {
       "entry_id": 1442119,
       "name": "GVG XI *",
       "manager": "George Georgiou",
       "last5_scores": [
-        26,
         51,
         36,
         46,
-        43
+        43,
+        64
       ],
       "last5_gws": [
-        13,
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "form_avg": 40.4,
-      "form_rank": 8
+      "form_avg": 48.0,
+      "form_rank": 4
+    },
+    {
+      "entry_id": 153220,
+      "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
+      "manager": "Anthony Savvides",
+      "last5_scores": [
+        31,
+        58,
+        61,
+        46,
+        42
+      ],
+      "last5_gws": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "form_avg": 47.6,
+      "form_rank": 5
+    },
+    {
+      "entry_id": 5291090,
+      "name": "Change Name***",
+      "manager": "Jason Knightly",
+      "last5_scores": [
+        33,
+        42,
+        56,
+        44,
+        55
+      ],
+      "last5_gws": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "form_avg": 46.0,
+      "form_rank": 6
     },
     {
       "entry_id": 1552043,
       "name": "Respect The CV ****",
       "manager": "Joe Wilson",
       "last5_scores": [
-        29,
         69,
         22,
         46,
-        33
+        33,
+        59
       ],
       "last5_gws": [
-        13,
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "form_avg": 39.8,
+      "form_avg": 45.8,
+      "form_rank": 7
+    },
+    {
+      "entry_id": 3285103,
+      "name": "Super Park Rateta FC",
+      "manager": "David Pontin",
+      "last5_scores": [
+        35,
+        69,
+        45,
+        23,
+        51
+      ],
+      "last5_gws": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "form_avg": 44.6,
+      "form_rank": 8
+    },
+    {
+      "entry_id": 6815970,
+      "name": "Tonali-tarian",
+      "manager": "Dominic Byrne",
+      "last5_scores": [
+        49,
+        27,
+        34,
+        29,
+        66
+      ],
+      "last5_gws": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "form_avg": 41.0,
       "form_rank": 9
     },
     {
-      "entry_id": 6415977,
-      "name": "Call the Tzolis",
-      "manager": "Adam Georghiou",
+      "entry_id": 7067293,
+      "name": "Kayode Ugly",
+      "manager": "Ed Pragnell",
       "last5_scores": [
-        44,
-        23,
         40,
-        52,
-        32
+        45,
+        55,
+        17,
+        41
       ],
       "last5_gws": [
-        13,
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "form_avg": 38.2,
+      "form_avg": 39.6,
       "form_rank": 10
     },
     {
@@ -1983,41 +2079,41 @@
       "name": "Pain in Dias",
       "manager": "Alexander Bodek",
       "last5_scores": [
-        34,
         42,
         36,
         38,
-        35
+        35,
+        38
       ],
       "last5_gws": [
-        13,
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "form_avg": 37.0,
+      "form_avg": 37.8,
       "form_rank": 11
     },
     {
-      "entry_id": 6815970,
-      "name": "Tonali-tarian",
-      "manager": "Dominic Byrne",
+      "entry_id": 6415977,
+      "name": "Call the Tzolis",
+      "manager": "Adam Georghiou",
       "last5_scores": [
-        25,
-        49,
-        27,
-        34,
-        29
+        23,
+        40,
+        52,
+        32,
+        32
       ],
       "last5_gws": [
-        13,
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "form_avg": 32.8,
+      "form_avg": 35.8,
       "form_rank": 12
     }
   ],
@@ -2026,8 +2122,8 @@
       "entry_id": 7067293,
       "name": "Kayode Ugly",
       "manager": "Ed Pragnell",
-      "total_bench_points": 107,
-      "avg_bench_per_gw": 8.2,
+      "total_bench_points": 100,
+      "avg_bench_per_gw": 7.7,
       "by_gw": [
         {
           "gw": 6,
@@ -2079,68 +2175,7 @@
         },
         {
           "gw": 18,
-          "bench_pts": 15
-        }
-      ]
-    },
-    {
-      "entry_id": 3285103,
-      "name": "Super Park Rateta FC",
-      "manager": "David Pontin",
-      "total_bench_points": 91,
-      "avg_bench_per_gw": 7.0,
-      "by_gw": [
-        {
-          "gw": 6,
-          "bench_pts": 5
-        },
-        {
-          "gw": 7,
-          "bench_pts": 3
-        },
-        {
-          "gw": 8,
-          "bench_pts": 15
-        },
-        {
-          "gw": 9,
-          "bench_pts": 9
-        },
-        {
-          "gw": 10,
-          "bench_pts": 14
-        },
-        {
-          "gw": 11,
-          "bench_pts": 11
-        },
-        {
-          "gw": 12,
-          "bench_pts": 2
-        },
-        {
-          "gw": 13,
-          "bench_pts": 2
-        },
-        {
-          "gw": 14,
-          "bench_pts": 15
-        },
-        {
-          "gw": 15,
-          "bench_pts": -1
-        },
-        {
-          "gw": 16,
-          "bench_pts": 6
-        },
-        {
-          "gw": 17,
-          "bench_pts": 1
-        },
-        {
-          "gw": 18,
-          "bench_pts": 9
+          "bench_pts": 8
         }
       ]
     },
@@ -2206,63 +2241,63 @@
       ]
     },
     {
-      "entry_id": 8444994,
-      "name": "Silverware Foxes *",
-      "manager": "Charles Smith",
-      "total_bench_points": 83,
-      "avg_bench_per_gw": 6.4,
+      "entry_id": 3285103,
+      "name": "Super Park Rateta FC",
+      "manager": "David Pontin",
+      "total_bench_points": 84,
+      "avg_bench_per_gw": 6.5,
       "by_gw": [
         {
           "gw": 6,
-          "bench_pts": 2
+          "bench_pts": 5
         },
         {
           "gw": 7,
-          "bench_pts": 9
-        },
-        {
-          "gw": 8,
-          "bench_pts": 8
-        },
-        {
-          "gw": 9,
-          "bench_pts": 5
-        },
-        {
-          "gw": 10,
-          "bench_pts": 5
-        },
-        {
-          "gw": 11,
-          "bench_pts": 1
-        },
-        {
-          "gw": 12,
-          "bench_pts": 12
-        },
-        {
-          "gw": 13,
-          "bench_pts": 1
-        },
-        {
-          "gw": 14,
           "bench_pts": 3
         },
         {
-          "gw": 15,
+          "gw": 8,
+          "bench_pts": 15
+        },
+        {
+          "gw": 9,
+          "bench_pts": 9
+        },
+        {
+          "gw": 10,
+          "bench_pts": 14
+        },
+        {
+          "gw": 11,
           "bench_pts": 11
         },
         {
-          "gw": 16,
-          "bench_pts": 4
-        },
-        {
-          "gw": 17,
+          "gw": 12,
           "bench_pts": 2
         },
         {
+          "gw": 13,
+          "bench_pts": 2
+        },
+        {
+          "gw": 14,
+          "bench_pts": 15
+        },
+        {
+          "gw": 15,
+          "bench_pts": -1
+        },
+        {
+          "gw": 16,
+          "bench_pts": 6
+        },
+        {
+          "gw": 17,
+          "bench_pts": 1
+        },
+        {
           "gw": 18,
-          "bench_pts": 20
+          "bench_pts": 2
         }
       ]
     },
@@ -2270,8 +2305,8 @@
       "entry_id": 5171746,
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
-      "total_bench_points": 79,
-      "avg_bench_per_gw": 6.1,
+      "total_bench_points": 78,
+      "avg_bench_per_gw": 6.0,
       "by_gw": [
         {
           "gw": 6,
@@ -2323,7 +2358,68 @@
         },
         {
           "gw": 18,
+          "bench_pts": 3
+        }
+      ]
+    },
+    {
+      "entry_id": 8444994,
+      "name": "Silverware Foxes *",
+      "manager": "Charles Smith",
+      "total_bench_points": 69,
+      "avg_bench_per_gw": 5.3,
+      "by_gw": [
+        {
+          "gw": 6,
+          "bench_pts": 2
+        },
+        {
+          "gw": 7,
+          "bench_pts": 9
+        },
+        {
+          "gw": 8,
+          "bench_pts": 8
+        },
+        {
+          "gw": 9,
+          "bench_pts": 5
+        },
+        {
+          "gw": 10,
+          "bench_pts": 5
+        },
+        {
+          "gw": 11,
+          "bench_pts": 1
+        },
+        {
+          "gw": 12,
+          "bench_pts": 12
+        },
+        {
+          "gw": 13,
+          "bench_pts": 1
+        },
+        {
+          "gw": 14,
+          "bench_pts": 3
+        },
+        {
+          "gw": 15,
+          "bench_pts": 11
+        },
+        {
+          "gw": 16,
           "bench_pts": 4
+        },
+        {
+          "gw": 17,
+          "bench_pts": 2
+        },
+        {
+          "gw": 18,
+          "bench_pts": 6
         }
       ]
     },
@@ -2331,8 +2427,8 @@
       "entry_id": 5194548,
       "name": "Habibi Jeebies",
       "manager": "Arun Quayum",
-      "total_bench_points": 62,
-      "avg_bench_per_gw": 4.8,
+      "total_bench_points": 60,
+      "avg_bench_per_gw": 4.6,
       "by_gw": [
         {
           "gw": 6,
@@ -2384,7 +2480,7 @@
         },
         {
           "gw": 18,
-          "bench_pts": 3
+          "bench_pts": 1
         }
       ]
     },
@@ -2446,67 +2542,6 @@
         {
           "gw": 18,
           "bench_pts": 0
-        }
-      ]
-    },
-    {
-      "entry_id": 1442119,
-      "name": "GVG XI *",
-      "manager": "George Georgiou",
-      "total_bench_points": 34,
-      "avg_bench_per_gw": 2.6,
-      "by_gw": [
-        {
-          "gw": 6,
-          "bench_pts": 0
-        },
-        {
-          "gw": 7,
-          "bench_pts": 0
-        },
-        {
-          "gw": 8,
-          "bench_pts": 0
-        },
-        {
-          "gw": 9,
-          "bench_pts": 0
-        },
-        {
-          "gw": 10,
-          "bench_pts": 2
-        },
-        {
-          "gw": 11,
-          "bench_pts": 0
-        },
-        {
-          "gw": 12,
-          "bench_pts": 3
-        },
-        {
-          "gw": 13,
-          "bench_pts": 3
-        },
-        {
-          "gw": 14,
-          "bench_pts": 0
-        },
-        {
-          "gw": 15,
-          "bench_pts": 2
-        },
-        {
-          "gw": 16,
-          "bench_pts": 0
-        },
-        {
-          "gw": 17,
-          "bench_pts": 6
-        },
-        {
-          "gw": 18,
-          "bench_pts": 18
         }
       ]
     },
@@ -2694,11 +2729,72 @@
       ]
     },
     {
+      "entry_id": 1442119,
+      "name": "GVG XI *",
+      "manager": "George Georgiou",
+      "total_bench_points": 16,
+      "avg_bench_per_gw": 1.2,
+      "by_gw": [
+        {
+          "gw": 6,
+          "bench_pts": 0
+        },
+        {
+          "gw": 7,
+          "bench_pts": 0
+        },
+        {
+          "gw": 8,
+          "bench_pts": 0
+        },
+        {
+          "gw": 9,
+          "bench_pts": 0
+        },
+        {
+          "gw": 10,
+          "bench_pts": 2
+        },
+        {
+          "gw": 11,
+          "bench_pts": 0
+        },
+        {
+          "gw": 12,
+          "bench_pts": 3
+        },
+        {
+          "gw": 13,
+          "bench_pts": 3
+        },
+        {
+          "gw": 14,
+          "bench_pts": 0
+        },
+        {
+          "gw": 15,
+          "bench_pts": 2
+        },
+        {
+          "gw": 16,
+          "bench_pts": 0
+        },
+        {
+          "gw": 17,
+          "bench_pts": 6
+        },
+        {
+          "gw": 18,
+          "bench_pts": 0
+        }
+      ]
+    },
+    {
       "entry_id": 5291090,
       "name": "Change Name***",
       "manager": "Jason Knightly",
-      "total_bench_points": 13,
-      "avg_bench_per_gw": 1.0,
+      "total_bench_points": 12,
+      "avg_bench_per_gw": 0.9,
       "by_gw": [
         {
           "gw": 6,
@@ -2750,7 +2846,7 @@
         },
         {
           "gw": 18,
-          "bench_pts": 1
+          "bench_pts": 0
         }
       ]
     }
@@ -2761,96 +2857,96 @@
       "name": "Soucek Sadness",
       "manager": "Sam Haseltine",
       "captain_hits": 4,
-      "gws_played": 12,
-      "hit_rate": 33.3
+      "gws_played": 13,
+      "hit_rate": 30.8
     },
     {
       "entry_id": 1442119,
       "name": "GVG XI *",
       "manager": "George Georgiou",
-      "captain_hits": 3,
-      "gws_played": 12,
-      "hit_rate": 25.0
+      "captain_hits": 4,
+      "gws_played": 13,
+      "hit_rate": 30.8
     },
     {
       "entry_id": 3285103,
       "name": "Super Park Rateta FC",
       "manager": "David Pontin",
       "captain_hits": 3,
-      "gws_played": 12,
-      "hit_rate": 25.0
+      "gws_played": 13,
+      "hit_rate": 23.1
+    },
+    {
+      "entry_id": 5194548,
+      "name": "Habibi Jeebies",
+      "manager": "Arun Quayum",
+      "captain_hits": 2,
+      "gws_played": 11,
+      "hit_rate": 18.2
     },
     {
       "entry_id": 8444994,
       "name": "Silverware Foxes *",
       "manager": "Charles Smith",
       "captain_hits": 2,
-      "gws_played": 12,
-      "hit_rate": 16.7
+      "gws_played": 13,
+      "hit_rate": 15.4
     },
     {
       "entry_id": 1552043,
       "name": "Respect The CV ****",
       "manager": "Joe Wilson",
       "captain_hits": 2,
-      "gws_played": 12,
-      "hit_rate": 16.7
+      "gws_played": 13,
+      "hit_rate": 15.4
     },
     {
       "entry_id": 5291090,
       "name": "Change Name***",
       "manager": "Jason Knightly",
       "captain_hits": 2,
-      "gws_played": 12,
-      "hit_rate": 16.7
+      "gws_played": 13,
+      "hit_rate": 15.4
     },
     {
       "entry_id": 6415977,
       "name": "Call the Tzolis",
       "manager": "Adam Georghiou",
       "captain_hits": 2,
-      "gws_played": 12,
-      "hit_rate": 16.7
+      "gws_played": 13,
+      "hit_rate": 15.4
     },
     {
-      "entry_id": 5194548,
-      "name": "Habibi Jeebies",
-      "manager": "Arun Quayum",
-      "captain_hits": 1,
-      "gws_played": 10,
-      "hit_rate": 10.0
+      "entry_id": 6815970,
+      "name": "Tonali-tarian",
+      "manager": "Dominic Byrne",
+      "captain_hits": 2,
+      "gws_played": 13,
+      "hit_rate": 15.4
     },
     {
       "entry_id": 7067293,
       "name": "Kayode Ugly",
       "manager": "Ed Pragnell",
       "captain_hits": 1,
-      "gws_played": 12,
-      "hit_rate": 8.3
+      "gws_played": 13,
+      "hit_rate": 7.7
     },
     {
       "entry_id": 3523822,
       "name": "Pain in Dias",
       "manager": "Alexander Bodek",
       "captain_hits": 1,
-      "gws_played": 12,
-      "hit_rate": 8.3
-    },
-    {
-      "entry_id": 6815970,
-      "name": "Tonali-tarian",
-      "manager": "Dominic Byrne",
-      "captain_hits": 1,
-      "gws_played": 12,
-      "hit_rate": 8.3
+      "gws_played": 13,
+      "hit_rate": 7.7
     },
     {
       "entry_id": 153220,
       "name": "Zabelta\u2019s Legacy \u2b50\ufe0f",
       "manager": "Anthony Savvides",
       "captain_hits": 1,
-      "gws_played": 12,
-      "hit_rate": 8.3
+      "gws_played": 13,
+      "hit_rate": 7.7
     }
   ]
 }
